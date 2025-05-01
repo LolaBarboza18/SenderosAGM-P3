@@ -7,94 +7,62 @@ import java.util.Set;
 public class Grafo
 {
 	// Representamos el grafo por su matriz de adyacencia
-	private boolean[][] senderos;
+	private boolean[][] aristasSenderos;
 	private  ArrayList <String>  ListaEstaciones;
 	private int [][] impacto;
 	
 
-	public Grafo( ArrayList <String> estaciones)
+
 	
+	public Grafo (int estaciones)
 	{
-		ListaEstaciones = estaciones;
-		senderos = new boolean[estaciones.size()][estaciones.size()];
-		impacto = new int [estaciones.size()][estaciones.size()];
+		aristasSenderos = new boolean[estaciones][estaciones];
+		impacto = new int [estaciones][estaciones];
+		ListaEstaciones = new ArrayList <String>();
 	}
+	
+	public void agregarEstacion(String est )
+	{
+		estacionesRepetidas(est);
+		ListaEstaciones.add(est);
+	}
+	
 	public void conectarEstaciones(String estacion1, String estacion2, int peso) 
 	{
 		int arista1, arista2;
 		arista1= verificarEstacion(estacion1);
 		arista2= verificarEstacion(estacion2);
-		conectarYdarPeso(arista1, arista2, peso);
+		verificarEstacionesDistintas(estacion1, estacion2);
+		agregarArista(arista1, arista2);
+		darPeso(arista1, arista2, peso);
 	}
 	
-	private int verificarEstacion(String estacion)
+	 public void eliminarSendero(String estacion1, String estacion2) {
+			int arista1, arista2;
+			arista1= verificarEstacion(estacion1);
+			arista2= verificarEstacion(estacion2);
+			verificarEstacionesDistintas(estacion1, estacion2);
+			eliminarArista(arista1, arista2);
+	 }
+	 
+	public boolean existeSendero(String i, String j)
 	{
-		int posicion = ListaEstaciones.indexOf(estacion);
-		if (posicion != -1) {
-			throw new IllegalArgumentException("La estación ingresada es invalida");
-        } 
-        return posicion;
-        
-	}
-
-    private void estacionesDistintas(String e1, String e2)
-    {
-        if (e1.equals(e2)){
-            throw new IllegalArgumentException("Se deben conectar estaciones distintas")
-        }
-    }
-	
-	
-	private void conectarYdarPeso (int i, int j, int peso)
-	{
-		agregarArista(i, j);
-		impacto [i][j] = peso;
-		impacto [j][i] = peso;
+		int arista1, arista2;
+		arista1= verificarEstacion(i);
+		arista2= verificarEstacion(j);
+		verificarEstacionesDistintas(i, j);
+		return existeArista(arista1, arista2);
+			
 	}
 	
-	
-	// Agregado de aristas
-	private void agregarArista(int i, int j)
-	{
-		verificarVertice(i);
-		verificarVertice(j);
-		verificarDistintos(i, j);
-
-		senderos[i][j] = true;
-		senderos[j][i] = true;
-	}
-
-	// Eliminacion de aristas
-	public void eliminarArista(int i, int j)
-	{
-		verificarVertice(i);
-		verificarVertice(j);
-		verificarDistintos(i, j);
-
-		senderos[i][j] = false;
-		senderos[j][i] = false;
-	}
-
-	// Informa si existe la arista especificada
-	public boolean existeArista(int i, int j)
-	{
-		verificarVertice(i);
-		verificarVertice(j);
-		verificarDistintos(i, j);
-
-		return senderos[i][j];
-	}
-
-	// Cantidad de vertices
 	public int tamano()
 	{
-		return senderos.length;
+		return aristasSenderos.length;
 	}
 	
-	// Vecinos de un vertice
-	public Set<Integer> vecinos(int i)
+	public Set<Integer> vecinos(String estacion)
 	{
-		verificarVertice(i);
+		int i = verificarEstacion(estacion);
 		
 		Set<Integer> ret = new HashSet<Integer>();
 		for(int j = 0; j < this.tamano(); ++j) if( i != j )
@@ -106,21 +74,70 @@ public class Grafo
 		return ret;		
 	}
 	
-	// Verifica que sea un vertice valido
-	private void verificarVertice(int i)
+	
+	private void estacionesRepetidas(String es)
 	{
-		if( i < 0 )
-			throw new IllegalArgumentException("El vertice no puede ser negativo: " + i);
-		
-		if( i >= senderos.length )
-			throw new IllegalArgumentException("Los vertices deben estar entre 0 y |V|-1: " + i);
+		int posicion = ListaEstaciones.indexOf(es);
+		if (posicion != -1) {
+			throw new IllegalArgumentException("No se permite ingresar estaciones repetidas");
+		}
+	
 	}
-
-	// Verifica que i y j sean distintos
-	private void verificarDistintos(int i, int j)
+	
+	private int verificarEstacion(String estacion)
 	{
-		if( i == j )
+		int posicion = ListaEstaciones.indexOf(estacion);
+		verificarPosicion(posicion); 
+        return posicion;
+        
+	}
+	private void verificarEstacionesDistintas(String i, String j)
+	{
+		if( i.equals(j) )
 			throw new IllegalArgumentException("No se permiten loops: (" + i + ", " + j + ")");
 	}
-}
+	
 
+
+	private void verificarPosicion(int posicion) {
+		if (posicion == -1) {
+			throw new IllegalArgumentException("La estación ingresada es invalida");
+        }
+	}
+	
+	 private void darPeso (int i, int j, int peso)
+	{
+		 verificarPeso(peso);
+		impacto [i][j] = peso;
+		impacto [j][i] = peso;
+	}
+
+	private void verificarPeso(int peso) {
+		if (peso < 0) {
+			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos");
+		 }
+	}
+	
+	 private void agregarArista(int i, int j)
+	{
+		aristasSenderos[i][j] = true;
+		aristasSenderos[j][i] = true;
+	}
+
+
+
+	private void eliminarArista(int i, int j)
+	{
+		aristasSenderos[i][j] = false;
+		aristasSenderos[j][i] = false;
+	}
+
+	private boolean existeArista(int i, int j)
+	{
+		return aristasSenderos[i][j];
+	}
+	
+
+	
+	
+}
