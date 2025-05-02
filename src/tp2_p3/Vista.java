@@ -1,12 +1,15 @@
 package tp2_p3;
 
-import java.awt.EventQueue;
 
-import javax.swing.JFrame;
+import javax.swing.*;
+import java.awt.*;
 
 public class Vista {
 
 	private JFrame frame;
+	private Mapa mapa;
+	private CargaDeDatos cargaDeDatos;
+	private Grafo grafo;
 
 	/**
 	 * Launch the application.
@@ -28,6 +31,12 @@ public class Vista {
 	 * Create the application.
 	 */
 	public Vista() {
+		grafo = new Grafo(100); 
+		mapa = new Mapa();
+		cargaDeDatos = new CargaDeDatos(mapa, grafo);
+		mapa.setGrafo(grafo);
+		mapa.setPanelCarga(cargaDeDatos);
+
 		initialize();
 	}
 
@@ -36,8 +45,35 @@ public class Vista {
 	 */
 	private void initialize() {
 		frame = new JFrame();
-		frame.setBounds(100, 100, 450, 300);
+		frame.setTitle("Parque Nacional");
+		frame.setBounds(100, 100, 800, 600);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-	}
 
+		JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapa, cargaDeDatos);
+		splitPane.setDividerLocation(500);
+		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
+
+		// este botón es temporal, después lo sacamos
+		JButton botonMostrarGrafo = new JButton("Mostrar grafo en consola");
+		botonMostrarGrafo.addActionListener(e -> {
+			grafo.mostrarEstaciones();
+			grafo.mostrarSenderos();
+		});
+
+		frame.getContentPane().add(botonMostrarGrafo, BorderLayout.SOUTH);
+
+	}
 }
+
+// andaba intentando ver como es lo de observer, pero me rendí xd 
+//    @Override
+  //  public void update(Observable o, Object arg) {
+   //     if (o instanceof Grafo) {
+     //       cargaDeDatos.refrescar();
+          
+            // mapa.actualizarVista(); 
+
+       // }
+   // }
+//}
+

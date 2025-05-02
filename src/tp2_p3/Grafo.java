@@ -137,7 +137,28 @@ public class Grafo
 		return aristasSenderos[i][j];
 	}
 	
-
+	// acá agregué estos temporales para que muestre todo impreso en consola 
+	
+	public void mostrarEstaciones() {
+	    System.out.println("estaciones:");
+	    for (String est : ListaEstaciones) {
+	        System.out.println("- " + est);
+	    }
+	}
+	
+	public void mostrarSenderos() {
+	    System.out.println("senderos:");
+	    for (int i = 0; i < ListaEstaciones.size(); i++) {
+	        for (int j = i + 1; j < ListaEstaciones.size(); j++) {
+	            if (aristasSenderos[i][j]) {
+	                String est1 = ListaEstaciones.get(i);
+	                String est2 = ListaEstaciones.get(j);
+	                int peso = impacto[i][j];
+	                System.out.println(est1 + " <--> " + est2 + " (impacto: " + peso + ")");
+	            }
+	        }
+	    }
+	}
 	
 	
 }
