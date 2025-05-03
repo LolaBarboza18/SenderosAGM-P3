@@ -1,74 +1,63 @@
 package tp2_p3;
 
-//import static org.junit.Assert.assertThrows;
-//import static org.junit.Assert.*;
-//
-//import org.junit.Test;
+import static org.junit.Assert.*;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
 
+import org.junit.Before;
 import org.junit.Test;
 
 public class GrafoTest {
+	
+	private Grafo g;
+	@Before
+	public void setUp() {
+		g = new Grafo(5);
+		g.agregarEstacion("e1");
+		g.agregarEstacion("e2");
+		g.agregarEstacion("e3");
+		g.agregarEstacion("e4");
+		g.agregarEstacion("e5");
+		
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void agregarEstacionRepetidaTest() {
+		g.agregarEstacion("e1");	
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void conectarEstacionesInexistentesTest() {
+		g.conectarEstaciones("e1", "e7", 10);	
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void conectarEstacionesIgualesTest() {
+		g.conectarEstaciones("e1", "e1", 10);		
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void conectarEstacionesPesoNegtaivoTest() {
+		g.conectarEstaciones("e1", "e2", -13);	
+	}
 
 	@Test
-	public void test() {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
+	public void existeSenderoTest() {
+		g.conectarEstaciones("e1", "e2", 10);
+		assertTrue(g.existeSendero("e1", "e2"));		
 	}
 	
 	@Test
-	public void agregarEstacionRepetidaTest() {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		
-		 assertThrows(IllegalArgumentException.class, () -> {
-			 grafo.agregarEstacion("Estacion1");
-		    });
+	public void noExisteSenderoTest() {
+		g.conectarEstaciones("e1", "e2", 10);
+		assertFalse(g.existeSendero("e1", "e4"));		
 	}
-	@Test
-	public void conectarEstacionesTest () {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		
-		grafo.conectarEstaciones("Estacion1", "Estacion2", 5);
-		assertTrue(grafo.existeSendero("Estacion1", "Estacion2"));
+	public void eliminarSenderoTest(){
+		g.conectarEstaciones("e1", "e2", 10);
+		g.conectarEstaciones("e1", "e4", 10);
+		g.eliminarSendero("e1", "e2");
+		assertFalse(g.existeSendero("e1", "e2"));
 	}
 	
-	@Test
-	public void NodosConCiclos() {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
 		
-		assertThrows(IllegalArgumentException.class, () -> {
-			grafo.conectarEstaciones("Estacion1", "Estacion1", 5);
-		});
-	}
-	
-	@Test
-	public void conecxionesNegativas() {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		
-		assertThrows(IllegalArgumentException.class, () -> {
-			grafo.conectarEstaciones("Estacion1", "Estacion2", -5);
-		});
-	}
-	
-	@Test
-	public void eliminarSendero () {
-		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		grafo.conectarEstaciones("Estacion1", "Estacion2", 5);
-		grafo.eliminarSendero("Estacion1", "Estacion2");
-		
-		assertFalse(grafo.existeSendero("Estacion1", "Estacion2"));
-	}
 
 }
