@@ -54,7 +54,6 @@ public class Menu {
 		frame.setTitle("Senderos AGM");
 		
 		JPanel fondo = agregarFondo(menuImagen);
-//		JPanel fondo = new JPanel();
 		
         JPanel panel = new JPanel(new GridLayout(3, 1, 10, 10)); 
         panel.setOpaque(false);
