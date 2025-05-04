@@ -8,6 +8,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -16,7 +17,7 @@ import javax.swing.JPanel;
 public class Menu {
 
 	private JFrame frame;
-//	private Image menuImagen;
+	private Image menuImagen;
 
 	/**
 	 * Launch the application.
@@ -38,7 +39,7 @@ public class Menu {
 	 * Create the application.
 	 */
 	public Menu() {
-//		menuImagen = new ImageIcon(getClass().getResource("/imagenP.png")).getImage();
+		menuImagen = new ImageIcon(getClass().getResource("/Senderos A.gif")).getImage();
 		
 		initialize();
 	}
@@ -52,8 +53,8 @@ public class Menu {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setTitle("Senderos AGM");
 		
-//		JPanel fondo = agregarFondo(menuImagen);
-		JPanel fondo = new JPanel();
+		JPanel fondo = agregarFondo(menuImagen);
+//		JPanel fondo = new JPanel();
 		
         JPanel panel = new JPanel(new GridLayout(3, 1, 10, 10)); 
         panel.setOpaque(false);
