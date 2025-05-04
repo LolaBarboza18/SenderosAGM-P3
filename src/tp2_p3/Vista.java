@@ -14,18 +14,18 @@ public class Vista {
 	/**
 	 * Launch the application.
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					Vista window = new Vista();
-					window.frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+//	public static void main(String[] args) {
+//		EventQueue.invokeLater(new Runnable() {
+//			public void run() {
+//				try {
+//					Vista window = new Vista();
+//					window.frame.setVisible(true);
+//				} catch (Exception e) {
+//					e.printStackTrace();
+//				}
+//			}
+//		});
+//	}
 
 	/**
 	 * Create the application.
@@ -64,6 +64,10 @@ public class Vista {
 
 		frame.getContentPane().add(botonMostrarGrafo, BorderLayout.SOUTH);
 
+	}
+
+	public Component getFrame() {
+		return this.frame.getContentPane().getComponent(0);
 	}
 }
 
