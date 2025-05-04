@@ -13,7 +13,7 @@ public class Grafo
 	private boolean[][] aristasSenderos;
 	private  ArrayList <String>  ListaEstaciones;
 	private  ArrayList <Coordinate>  coordenadaEstaciones;
-	private int [][] impacto;
+	private Integer [][] impacto;
 	private ArrayList <Observer> observers;
 	
 
@@ -22,7 +22,7 @@ public class Grafo
 	public Grafo (int estaciones)
 	{
 		aristasSenderos = new boolean[estaciones][estaciones];
-		impacto = new int [estaciones][estaciones];
+		impacto = new Integer [estaciones][estaciones];
 		ListaEstaciones = new ArrayList <String>();
 		coordenadaEstaciones = new ArrayList <Coordinate>();
 		observers = new ArrayList <Observer>();
@@ -56,11 +56,13 @@ public class Grafo
 	public void conectarEstaciones(String estacion1, String estacion2, int peso) 
 	{
 		int arista1, arista2;
+	
 		arista1= verificarEstacion(estacion1);
 		arista2= verificarEstacion(estacion2);
 		verificarEstacionesDistintas(estacion1, estacion2);
-		agregarArista(arista1, arista2);
 		darPeso(arista1, arista2, peso);
+		agregarArista(arista1, arista2);
+		avisarObserver();
 	}
 	
 	 public void eliminarSendero(String estacion1, String estacion2) {
@@ -76,7 +78,7 @@ public class Grafo
 		int arista1, arista2;
 		arista1= verificarEstacion(i);
 		arista2= verificarEstacion(j);
-		verificarEstacionesDistintas(i, j);
+//		verificarEstacionesDistintas(i, j);
 		return existeArista(arista1, arista2);
 			
 	}
@@ -137,14 +139,18 @@ public class Grafo
 	
 	 private void darPeso (int i, int j, int peso)
 	{
-		 verificarPeso(peso);
-		impacto [i][j] = peso;
-		impacto [j][i] = peso;
+
+		 if (peso <= 0) {
+			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos o 0");
+		 }	 
+				impacto [i][j] = peso;
+				impacto [j][i] = peso;
+	
 	}
 
 	private void verificarPeso(int peso) {
-		if (peso < 0) {
-			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos");
+		if (peso <= 0) {
+			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos o 0");
 		 }
 	}
 	
@@ -183,7 +189,7 @@ public class Grafo
 	            if (aristasSenderos[i][j]) {
 	                String est1 = ListaEstaciones.get(i);
 	                String est2 = ListaEstaciones.get(j);
-	                int peso = impacto[i][j];
+	                Integer peso = impacto[i][j];
 	                System.out.println(est1 + " <--> " + est2 + " (impacto: " + peso + ")");
 	            }
 	        }

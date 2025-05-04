@@ -33,11 +33,12 @@ public class Vista {
 	public Vista() {
 		grafo = new Grafo(100); 
 		mapa = new Mapa( grafo);
-		grafo.agregarObserver(mapa);
+		
 		cargaDeDatos = new CargaDeDatos(mapa, grafo);
 		mapa.setGrafo(grafo);
 		mapa.setPanelCarga(cargaDeDatos);
-
+		grafo.agregarObserver(mapa);
+		grafo.agregarObserver(cargaDeDatos);
 		initialize();
 	}
 

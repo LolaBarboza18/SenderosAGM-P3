@@ -46,12 +46,12 @@ public class Mapa extends JPanel implements Observer{
 	private void agregarEstacion(Coordinate coord) {
 		String nombre = JOptionPane.showInputDialog(this, "Nombre de la estación:");
 		if (nombre != null && !nombre.trim().isEmpty()) {
-			if (grafo.existeEstacion(nombre)) {
-				JOptionPane.showMessageDialog(this, "Ya existe una estación con ese nombre.");
-				return;
-			}
-			grafo.agregarEstacion(nombre, coord);
-		}
+			try {
+		    	grafo.agregarEstacion(nombre,coord);
+		    }  catch (IllegalArgumentException ex) {
+		        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+		    }
+	 	}
 	}
 
 	public Map<String, Coordinate> getEstaciones() {

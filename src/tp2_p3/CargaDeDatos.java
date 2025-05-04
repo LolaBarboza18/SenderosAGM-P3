@@ -4,8 +4,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
-public class CargaDeDatos extends JPanel {
+public class CargaDeDatos extends JPanel implements Observer{
 
 	private Mapa mapa;
 	private Grafo grafo;
@@ -57,36 +58,30 @@ public class CargaDeDatos extends JPanel {
 	private void conectarEstaciones() {
 	    String est1 = (String) comboEst1.getSelectedItem();
 	    String est2 = (String) comboEst2.getSelectedItem();
-	    
-	    if (est1 == null || est2 == null || est1.equals(est2)) {
-	        JOptionPane.showMessageDialog(this, "Debe elegir dos estaciones distintas.");
-	        return;
-	    }
-
-	    Integer impacto = validarImpacto();
-	    if (impacto == null) return;
-
+	    int impacto = Integer.parseInt(campoImpacto.getText());
 	    try {
-	        grafo.conectarEstaciones(est1, est2, impacto);
-	        mapa.dibujarSendero(est1, est2);
-	        JOptionPane.showMessageDialog(this, "Sendero agregado correctamente.");
-	    } catch (IllegalArgumentException ex) {
-	        JOptionPane.showMessageDialog(this, ex.getMessage());
+	    	grafo.conectarEstaciones(est1, est2, impacto);
+	    }  catch (IllegalArgumentException ex) {
+	        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 	    }
 	}
 
-	private Integer validarImpacto() {
-	    try {
-	        int impacto = Integer.parseInt(campoImpacto.getText());
-	        if (impacto < 1 || impacto > 10) throw new NumberFormatException();
-	        return impacto;
-	    } catch (NumberFormatException e) {
-	        JOptionPane.showMessageDialog(this, "El impacto debe ser un número entre 1 y 10.");
-	        return null;
-	    }
-	}
 	
 	public void refrescar() {
 		actualizarCombos();
+	}
+
+	@Override
+	public void actualizar(Grafo grafo) {
+		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
+		for (int i = 0; i < ListadoEstaciones.size(); i++) {
+			for (int j = 0; j < ListadoEstaciones.size(); j++) {
+				if (grafo.existeSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j))){
+					mapa.dibujarSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j));
+				}
+			}
+		}
+		
+		
 	}
 }
