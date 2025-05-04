@@ -14,7 +14,7 @@ public class AGMTest {
 	@Test
 	public void agmDeUnSoloNodoTest() {
 		Grafo grafo = new Grafo(1);
-		grafo.agregarEstacion("Estacion1");
+		grafo.agregarEstacionSinCoordenada("Estacion1");
 		
 		AGM arbol = new AGM(grafo);
 		assertEquals(0, arbol.impactoTotal());
@@ -25,8 +25,8 @@ public class AGMTest {
 	@Test
 	public void agmDosEstacionesUnSendero() {
 		Grafo grafo = new Grafo(2);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
+		grafo.agregarEstacionSinCoordenada("Estacion1");
+		grafo.agregarEstacionSinCoordenada("Estacion2");
 		grafo.conectarEstaciones("Estacion1", "Estacion2", 5);
 		
 		AGM arbol = new AGM(grafo);
@@ -37,9 +37,9 @@ public class AGMTest {
 	@Test
 	public void todosLosNodosConectados () {
 		Grafo grafo = new Grafo(3);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		grafo.agregarEstacion("Estacion3");
+		grafo.agregarEstacionSinCoordenada("Estacion1");
+		grafo.agregarEstacionSinCoordenada("Estacion2");
+		grafo.agregarEstacionSinCoordenada("Estacion3");
 		grafo.conectarEstaciones("Estacion1", "Estacion2", 5);
 		grafo.conectarEstaciones("Estacion2", "Estacion3", 8);
 		grafo.conectarEstaciones("Estacion1", "Estacion3", 2);
@@ -56,9 +56,9 @@ public class AGMTest {
 	@Test
 	public void agmConexionesNMenosUno () {
 		Grafo grafo = new Grafo(3);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		grafo.agregarEstacion("Estacion3");
+		grafo.agregarEstacionSinCoordenada("Estacion1");
+		grafo.agregarEstacionSinCoordenada("Estacion2");
+		grafo.agregarEstacionSinCoordenada("Estacion3");
 		grafo.conectarEstaciones("Estacion1", "Estacion2", 5);
 		grafo.conectarEstaciones("Estacion2", "Estacion3", 8);
 		grafo.conectarEstaciones("Estacion1", "Estacion3", 2);
@@ -70,9 +70,9 @@ public class AGMTest {
 	@Test
 	public void agmImpactoTotalMinimo() {
 		Grafo grafo = new Grafo(3);
-		grafo.agregarEstacion("Estacion1");
-		grafo.agregarEstacion("Estacion2");
-		grafo.agregarEstacion("Estacion3");
+		grafo.agregarEstacionSinCoordenada("Estacion1");
+		grafo.agregarEstacionSinCoordenada("Estacion2");
+		grafo.agregarEstacionSinCoordenada("Estacion3");
 		grafo.conectarEstaciones("Estacion1", "Estacion2", 8);
 		grafo.conectarEstaciones("Estacion2", "Estacion3", 3);
 		grafo.conectarEstaciones("Estacion1", "Estacion3", 1);
@@ -84,8 +84,8 @@ public class AGMTest {
 	@Test
 	public void agmDeGrafoDesconectadoLanzaExcepcion() {
 	    Grafo grafo = new Grafo(2);
-	    grafo.agregarEstacion("A");
-	    grafo.agregarEstacion("B");
+	    grafo.agregarEstacionSinCoordenada("A");
+	    grafo.agregarEstacionSinCoordenada("B");
 
 	    assertThrows(IllegalStateException.class, () -> new AGM(grafo));
 	}

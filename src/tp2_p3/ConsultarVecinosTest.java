@@ -14,11 +14,11 @@ public class ConsultarVecinosTest
 	@Before
 	public void setUp() {
 		g = new Grafo(5);
-		g.agregarEstacion("e1");
-		g.agregarEstacion("e2");
-		g.agregarEstacion("e3");
-		g.agregarEstacion("e4");
-		g.agregarEstacion("e5");
+		g.agregarEstacionSinCoordenada("e1");
+		g.agregarEstacionSinCoordenada("e2");
+		g.agregarEstacionSinCoordenada("e3");
+		g.agregarEstacionSinCoordenada("e4");
+		g.agregarEstacionSinCoordenada("e5");
 		
 	}
 	@Test(expected = IllegalArgumentException.class)

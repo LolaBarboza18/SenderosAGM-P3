@@ -11,21 +11,22 @@ import javax.swing.*;
 import java.awt.BorderLayout;
 import java.awt.Point;
 import java.awt.event.*;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Mapa extends JPanel {
+public class Mapa extends JPanel implements Observer{
 
 	private JMapViewer mapa;
 	private Map<String, Coordinate> estaciones;
 	private Grafo grafo;
 	private CargaDeDatos panelCarga;
 
-	public Mapa() {
+	public Mapa(Grafo g) {
 		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 		mapa = new JMapViewer();
 		estaciones = new HashMap<>();
-
+		grafo = g;
 		mapa.setZoom(5); // zoom inicial
 		mapa.setDisplayPosition(new Coordinate(-40.0, -65.0), 5); // argentina!!!
 		add(mapa, BorderLayout.CENTER);
@@ -45,27 +46,13 @@ public class Mapa extends JPanel {
 	private void agregarEstacion(Coordinate coord) {
 		String nombre = JOptionPane.showInputDialog(this, "Nombre de la estación:");
 		if (nombre != null && !nombre.trim().isEmpty()) {
-			if (estaciones.containsKey(nombre)) {
+			if (grafo.existeEstacion(nombre)) {
 				JOptionPane.showMessageDialog(this, "Ya existe una estación con ese nombre.");
 				return;
 			}
-
-			estaciones.put(nombre, coord);
-			mapa.addMapMarker(new MapMarkerDot(nombre, coord));
-
-			if (grafo != null) {
-				try {
-					grafo.agregarEstacion(nombre);
-					if (panelCarga != null) {
-						panelCarga.refrescar(); 
-					}
-				} catch (IllegalArgumentException ex) {
-					JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-				}
-			}
+			grafo.agregarEstacion(nombre, coord);
 		}
 	}
-
 
 	public Map<String, Coordinate> getEstaciones() {
 		return estaciones;
@@ -90,5 +77,22 @@ public class Mapa extends JPanel {
 
 	public void setPanelCarga(CargaDeDatos panelCarga) {
 		this.panelCarga = panelCarga;
+	}
+
+	@Override
+	public void actualizar(Grafo grafo) {
+		actualizarEstaciones(grafo);
+//		
+	}
+
+	private void actualizarEstaciones(Grafo grafo) {
+		ArrayList <Coordinate> ListadoCoordenadas = grafo.listadoCoordenadas();
+		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
+		for (int i = 0; i < ListadoEstaciones.size(); i++) {
+			estaciones.put(ListadoEstaciones.get(i), ListadoCoordenadas.get(i));
+			mapa.addMapMarker(new MapMarkerDot(ListadoEstaciones.get(i), ListadoCoordenadas.get(i)));
+		}
+		panelCarga.refrescar();
+		
 	}
 }

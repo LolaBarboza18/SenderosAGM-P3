@@ -3,13 +3,18 @@ package tp2_p3;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import org.openstreetmap.gui.jmapviewer.Coordinate;
+
+import tp2_p3.Observer;
 
 public class Grafo
 {
 	// Representamos el grafo por su matriz de adyacencia
 	private boolean[][] aristasSenderos;
 	private  ArrayList <String>  ListaEstaciones;
+	private  ArrayList <Coordinate>  coordenadaEstaciones;
 	private int [][] impacto;
+	private ArrayList <Observer> observers;
 	
 
 
@@ -19,14 +24,35 @@ public class Grafo
 		aristasSenderos = new boolean[estaciones][estaciones];
 		impacto = new int [estaciones][estaciones];
 		ListaEstaciones = new ArrayList <String>();
+		coordenadaEstaciones = new ArrayList <Coordinate>();
+		observers = new ArrayList <Observer>();
 	}
 	
-	public void agregarEstacion(String est )
+	public void agregarEstacion(String est , Coordinate coord)
+	{
+		estacionesRepetidas(est);
+		ListaEstaciones.add(est);
+		coordenadaEstaciones.add(coord);
+		avisarObserver();
+	}
+	
+	public void agregarEstacionSinCoordenada(String est)
 	{
 		estacionesRepetidas(est);
 		ListaEstaciones.add(est);
 	}
 	
+	public void agregarObserver(Observer obs)
+	{
+	   this.observers.add(obs);
+    }
+	   
+	private void avisarObserver() {
+		   for (Observer obs : observers) {
+			   obs.actualizar(this);	
+		}
+	}
+
 	public void conectarEstaciones(String estacion1, String estacion2, int peso) 
 	{
 		int arista1, arista2;
@@ -74,6 +100,10 @@ public class Grafo
 		return ret;		
 	}
 	
+	public boolean existeEstacion(String estacion)
+	{
+		return ListaEstaciones.contains(estacion);
+	}
 	
 	private void estacionesRepetidas(String es)
 	{
@@ -159,6 +189,24 @@ public class Grafo
 	        }
 	    }
 	}
+	
+	public ArrayList <String> listadoEstaciones(){
+		ArrayList <String> ListadoEstaciones = new ArrayList <String>();
+		for (String est : ListaEstaciones) {
+			ListadoEstaciones.add(est);
+		}
+		return ListadoEstaciones;
+	}
+	
+	public ArrayList <Coordinate> listadoCoordenadas(){
+		ArrayList <Coordinate> ListadoCoordenadas = new ArrayList <Coordinate>();
+		for (Coordinate coord : coordenadaEstaciones) {
+			ListadoCoordenadas.add(coord);
+		}
+		return ListadoCoordenadas;
+	}
+	
+	
 	
 	
 }
