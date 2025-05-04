@@ -212,7 +212,21 @@ public class Grafo
 		return ListadoCoordenadas;
 	}
 	
-	
+	////
+	// para kruskal si hay sendero
+	public boolean existeSendero(int i, int j) {
+	    return aristasSenderos[i][j];
+	}
+	// Devuelve el peso entre dos vertices
+	public int getImpacto(int i, int j) {
+	    return impacto[i][j];
+	}
+	// nombre de la estación según el indice de la mat
+	public String getNombreEstacion(int i) {
+	    return ListaEstaciones.get(i);
+	}
+	////
+	////
 	
 	
 }
