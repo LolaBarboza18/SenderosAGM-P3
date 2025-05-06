@@ -71,15 +71,4 @@ public class Vista {
 	}
 }
 
-// andaba intentando ver como es lo de observer, pero me rendí xd 
-//    @Override
-  //  public void update(Observable o, Object arg) {
-   //     if (o instanceof Grafo) {
-     //       cargaDeDatos.refrescar();
-          
-            // mapa.actualizarVista(); 
-
-       // }
-   // }
-//}
 

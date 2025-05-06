@@ -42,7 +42,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 			}
 		});
 
-		actualizarCombos();
+
 	}
 
 	private void actualizarCombos() {
@@ -67,12 +67,20 @@ public class CargaDeDatos extends JPanel implements Observer{
 	}
 
 	
-	public void refrescar() {
-		actualizarCombos();
-	}
+//	public void refrescar() {
+//		actualizarCombos();
+//	}
 
 	@Override
 	public void actualizar(Grafo grafo) {
+		actualizarCombos();
+		
+		actualizarSenderos(grafo);
+		
+		
+	}
+
+	private void actualizarSenderos(Grafo grafo) {
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
 			for (int j = 0; j < ListadoEstaciones.size(); j++) {
@@ -80,8 +88,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 					mapa.dibujarSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j));
 				}
 			}
+		
 		}
-		
-		
 	}
 }

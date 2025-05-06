@@ -92,7 +92,7 @@ public class Mapa extends JPanel implements Observer{
 			estaciones.put(ListadoEstaciones.get(i), ListadoCoordenadas.get(i));
 			mapa.addMapMarker(new MapMarkerDot(ListadoEstaciones.get(i), ListadoCoordenadas.get(i)));
 		}
-		panelCarga.refrescar();
+//		panelCarga.refrescar();
 		
 	}
 }
