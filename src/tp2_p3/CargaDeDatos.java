@@ -66,10 +66,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 	    }
 	}
 
-	
-//	public void refrescar() {
-//		actualizarCombos();
-//	}
+
 
 	@Override
 	public void actualizar(Grafo grafo) {

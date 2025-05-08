@@ -30,12 +30,14 @@ public class Grafo
 	
 	public void agregarEstacion(String est , Coordinate coord)
 	{
+		estacionNula(est);
 		estacionesRepetidas(est);
 		ListaEstaciones.add(est);
 		coordenadaEstaciones.add(coord);
 		avisarObserver();
 	}
 	
+
 	public void agregarEstacionSinCoordenada(String est)
 	{
 		estacionesRepetidas(est);
@@ -123,6 +125,13 @@ public class Grafo
         return posicion;
         
 	}
+	
+	private void estacionNula(String est) {
+		if(est == null || est.isEmpty()) {
+			throw new IllegalArgumentException("No se ingresó un nombre.");
+		}
+	}
+	
 	private void verificarEstacionesDistintas(String i, String j)
 	{
 		if( i.equals(j) )
@@ -140,8 +149,8 @@ public class Grafo
 	 private void darPeso (int i, int j, int peso)
 	{
 
-		 if (peso <= 0) {
-			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos o 0");
+		 if (peso <= 0 || peso > 10) {
+			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos, 0 o mayores a 10.");
 		 }	 
 				impacto [i][j] = peso;
 				impacto [j][i] = peso;

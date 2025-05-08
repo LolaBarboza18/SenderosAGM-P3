@@ -45,14 +45,13 @@ public class Mapa extends JPanel implements Observer{
 
 	private void agregarEstacion(Coordinate coord) {
 		String nombre = JOptionPane.showInputDialog(this, "Nombre de la estación:");
-		if (nombre != null && !nombre.trim().isEmpty()) {
-			try {
-		    	grafo.agregarEstacion(nombre,coord);
-		    }  catch (IllegalArgumentException ex) {
-		        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-		    }
-	 	}
+		try {
+			grafo.agregarEstacion(nombre,coord);
+		}  catch (IllegalArgumentException ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+		}
 	}
+
 
 	public Map<String, Coordinate> getEstaciones() {
 		return estaciones;
@@ -82,7 +81,6 @@ public class Mapa extends JPanel implements Observer{
 	@Override
 	public void actualizar(Grafo grafo) {
 		actualizarEstaciones(grafo);
-//		
 	}
 
 	private void actualizarEstaciones(Grafo grafo) {
@@ -92,7 +90,6 @@ public class Mapa extends JPanel implements Observer{
 			estaciones.put(ListadoEstaciones.get(i), ListadoCoordenadas.get(i));
 			mapa.addMapMarker(new MapMarkerDot(ListadoEstaciones.get(i), ListadoCoordenadas.get(i)));
 		}
-//		panelCarga.refrescar();
 		
 	}
 }
