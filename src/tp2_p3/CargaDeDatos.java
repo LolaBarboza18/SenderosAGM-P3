@@ -1,9 +1,11 @@
 package tp2_p3;
 
 import javax.swing.*;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.ArrayList;
 
 public class CargaDeDatos extends JPanel implements Observer{
@@ -15,17 +17,23 @@ public class CargaDeDatos extends JPanel implements Observer{
 	private JComboBox<String> comboEst2;
 	private JTextField campoImpacto;
 	private JButton botonConectar;
+	//
+	private JButton botonGuardarGrafo;
+	private JButton botonCargarGrafo;
 
 	public CargaDeDatos(Mapa mapa, Grafo grafo) {
 		this.mapa = mapa;
 		this.grafo = grafo;
 
-		setLayout(new GridLayout(4, 2, 10, 10));
+		setLayout(new GridLayout(5, 2, 10, 10));
 
 		comboEst1 = new JComboBox<>();
 		comboEst2 = new JComboBox<>();
 		campoImpacto = new JTextField();
 		botonConectar = new JButton("Conectar estaciones");
+		//
+		botonGuardarGrafo = new JButton("Guardar grafo");
+		botonCargarGrafo = new JButton("Cargar grafo");
 
 		add(new JLabel("Estación 1:"));
 		add(comboEst1);
@@ -42,6 +50,48 @@ public class CargaDeDatos extends JPanel implements Observer{
 			}
 		});
 
+	/////
+			add(botonGuardarGrafo);
+			
+			botonGuardarGrafo.addActionListener(new ActionListener() {
+				@Override
+			    public void actionPerformed(ActionEvent e) {
+			        JFileChooser fc = new JFileChooser();
+			        fc.setDialogTitle("Guardar grafo en...");
+			        int opcion = fc.showSaveDialog(CargaDeDatos.this); 
+
+			        if (opcion == JFileChooser.APPROVE_OPTION) {
+			            File archivo = fc.getSelectedFile();
+			            grafo.guardarEnArchivo(archivo.getAbsolutePath());
+			            JOptionPane.showMessageDialog(CargaDeDatos.this,
+			                "Grafo guardado en:\n" + archivo.getAbsolutePath(),
+			                "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			        }
+			    }
+			});
+			
+			add(botonCargarGrafo);
+			
+			botonCargarGrafo.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					JFileChooser fc = new JFileChooser();
+				    fc.setDialogTitle("Abrir grafo desde...");
+				    int opcion = fc.showOpenDialog(CargaDeDatos.this);
+				    
+				    if (opcion == JFileChooser.APPROVE_OPTION) {
+				        File archivo = fc.getSelectedFile();
+				        grafo.cargarDesdeArchivo(archivo.getAbsolutePath());
+				        // Una vez cargado, refrescamos la lista de combos y el mapa
+				        actualizarCombos();
+				        mapa.refrescarMarcadores(); // tendrías que implementar un método en Mapa
+				        JOptionPane.showMessageDialog(CargaDeDatos.this,
+				            "Grafo cargado desde:\n" + archivo.getAbsolutePath(),
+				            "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					
+				    }
+				}
+			});	
 
 	}
 

@@ -1,5 +1,13 @@
 package tp2_p3;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -237,5 +245,76 @@ public class Grafo
 	////
 	////
 	
+///////Guardado en archivo.txt///////
+	public void guardarEnArchivo (String nombreDeArchivo) {
+		try (FileOutputStream fos = new FileOutputStream(nombreDeArchivo);
+				OutputStreamWriter osw = new OutputStreamWriter(fos,StandardCharsets.UTF_8);
+				BufferedWriter writer = new BufferedWriter(osw)){
+			
+			writer.write("ESTACIONES\n");
+			for(int i = 0; i < ListaEstaciones.size(); i++) {
+				String nombre = listadoEstaciones().get(i);
+				Coordinate coord = coordenadaEstaciones.get(i);
+				writer.write(nombre + ";" + coord.getLat() + ";" + coord.getLon() + "\n");
+			} 
+			
+			writer.write("SENDEROS\n");
+			for (int i = 0; i < ListaEstaciones.size(); i++) {
+				for (int j = i + 1; j < ListaEstaciones.size(); j++) {
+					if (aristasSenderos[i][j]) {
+						String est1 = ListaEstaciones.get(i);
+						String est2 = ListaEstaciones.get(j);
+						writer.write(est1 + ";" + est2 + ";" + impacto[i][j] + "\n");
+					}
+				}
+			}
+			
+		} catch (IOException e) {
+			System.err.println("Error al guardar el archivo: " + e.getMessage());
+		}
+	} 
+	
+	public void cargarDesdeArchivo(String nombreDeArchivo) {
+		try(FileInputStream  fis = new FileInputStream (nombreDeArchivo);
+				InputStreamReader isr = new InputStreamReader(fis, StandardCharsets.UTF_8);
+				BufferedReader reader = new BufferedReader(isr)){
+			
+			String linea;
+			boolean leyendoEstaciones = false;
+	        boolean leyendoSenderos = false;
+	        
+	        while ((linea = reader.readLine()) != null) {
+	        	if (linea.equals("ESTACIONES")) {
+	        		leyendoEstaciones = true;
+	        		leyendoSenderos = false;
+	        		continue;
+	        	}
+	        	else if (linea.equals("SENDEROS")) {
+	        		leyendoEstaciones = false;
+	        		leyendoSenderos = true;
+	        		continue;
+	        	}
+	        	
+	        	if (leyendoEstaciones) {
+	        		String[] partes = linea.split(";");
+	        		String nombre = partes[0];
+	        		double lat = Double.parseDouble(partes[1]);
+	        		double lon = Double.parseDouble(partes[2]);
+	        		this.agregarEstacion(nombre, new Coordinate(lat, lon));
+	        	}
+	        	else if (leyendoSenderos) {
+	        		String[] partes = linea.split(";");
+	        		String est1 = partes[0];
+	        		String est2 = partes[1];
+	        		int peso = Integer.parseInt(partes[2]);
+	        		this.conectarEstaciones(est1, est2, peso);
+	        	}
+	        }
+			
+		}catch (IOException e) {
+			System.err.println("Error al leer el archivo: " + e.getMessage());
+		}
+		
+	}
 	
 }
