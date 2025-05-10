@@ -268,6 +268,9 @@ public class Grafo
 					}
 				}
 			}
+			fos.close();
+	        osw.close();
+	        writer.close();
 			
 		} catch (IOException e) {
 			System.err.println("Error al guardar el archivo: " + e.getMessage());
@@ -310,10 +313,14 @@ public class Grafo
 	        		this.conectarEstaciones(est1, est2, peso);
 	        	}
 	        }
+	        fis.close();
+	        isr.close();
+	        reader.close();
 			
 		}catch (IOException e) {
 			System.err.println("Error al leer el archivo: " + e.getMessage());
 		}
+		avisarObserver();
 		
 	}
 	

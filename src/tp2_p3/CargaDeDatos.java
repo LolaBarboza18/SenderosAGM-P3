@@ -19,7 +19,6 @@ public class CargaDeDatos extends JPanel implements Observer{
 	private JButton botonConectar;
 	//
 	private JButton botonGuardarGrafo;
-	private JButton botonCargarGrafo;
 
 	public CargaDeDatos(Mapa mapa, Grafo grafo) {
 		this.mapa = mapa;
@@ -33,7 +32,6 @@ public class CargaDeDatos extends JPanel implements Observer{
 		botonConectar = new JButton("Conectar estaciones");
 		//
 		botonGuardarGrafo = new JButton("Guardar grafo");
-		botonCargarGrafo = new JButton("Cargar grafo");
 
 		add(new JLabel("Estación 1:"));
 		add(comboEst1);
@@ -51,6 +49,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 		});
 
 	/////
+		add(new JLabel(""));
 			add(botonGuardarGrafo);
 			
 			botonGuardarGrafo.addActionListener(new ActionListener() {
@@ -69,33 +68,11 @@ public class CargaDeDatos extends JPanel implements Observer{
 			        }
 			    }
 			});
-			
-			add(botonCargarGrafo);
-			
-			botonCargarGrafo.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					JFileChooser fc = new JFileChooser();
-				    fc.setDialogTitle("Abrir grafo desde...");
-				    int opcion = fc.showOpenDialog(CargaDeDatos.this);
-				    
-				    if (opcion == JFileChooser.APPROVE_OPTION) {
-				        File archivo = fc.getSelectedFile();
-				        grafo.cargarDesdeArchivo(archivo.getAbsolutePath());
-				        // Una vez cargado, refrescamos la lista de combos y el mapa
-				        actualizarCombos();
-				        mapa.refrescarMarcadores(); // tendrías que implementar un método en Mapa
-				        JOptionPane.showMessageDialog(CargaDeDatos.this,
-				            "Grafo cargado desde:\n" + archivo.getAbsolutePath(),
-				            "Éxito", JOptionPane.INFORMATION_MESSAGE);
-					
-				    }
-				}
-			});	
+				
 
 	}
 
-	private void actualizarCombos() {
+	public void actualizarCombos() {
 		comboEst1.removeAllItems();
 		comboEst2.removeAllItems();
 

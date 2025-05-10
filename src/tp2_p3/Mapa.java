@@ -83,7 +83,7 @@ public class Mapa extends JPanel implements Observer{
 		actualizarEstaciones(grafo);
 	}
 
-	private void actualizarEstaciones(Grafo grafo) {
+	public void actualizarEstaciones(Grafo grafo) {
 		ArrayList <Coordinate> ListadoCoordenadas = grafo.listadoCoordenadas();
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
@@ -109,6 +109,10 @@ public class Mapa extends JPanel implements Observer{
 				}
 			}
 		}
+	}
+	
+	public void removerMarcas() {
+	    mapa.removeAllMapMarkers();
 	}
 	
 }
