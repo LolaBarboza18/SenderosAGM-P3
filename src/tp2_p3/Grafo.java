@@ -23,7 +23,7 @@ public class Grafo
 	private  ArrayList <Coordinate>  coordenadaEstaciones;
 	private Integer [][] impacto;
 	private ArrayList <Observer> observers;
-	
+	private ArrayList <Arista> senderos;	
 
 
 	
@@ -33,6 +33,7 @@ public class Grafo
 		impacto = new Integer [estaciones][estaciones];
 		ListaEstaciones = new ArrayList <String>();
 		coordenadaEstaciones = new ArrayList <Coordinate>();
+		senderos = new ArrayList <Arista>();
 		observers = new ArrayList <Observer>();
 	}
 	
@@ -70,8 +71,18 @@ public class Grafo
 		arista1= verificarEstacion(estacion1);
 		arista2= verificarEstacion(estacion2);
 		verificarEstacionesDistintas(estacion1, estacion2);
-		darPeso(arista1, arista2, peso);
-		agregarArista(arista1, arista2);
+//		darPeso(arista1, arista2, peso);
+//		agregarArista(arista1, arista2);
+		verificarPeso(peso);
+		if (existeSendero(estacion1, estacion2)) {
+			int posicion = darSendero(estacion1, estacion2);
+			senderos.get(posicion).agregarPeso(peso);
+		}
+		else {
+		Arista nueva = new Arista(estacion1, estacion2);
+		nueva.agregarPeso(peso);
+		senderos.add(nueva);
+		}
 		avisarObserver();
 	}
 	
@@ -83,15 +94,15 @@ public class Grafo
 			eliminarArista(arista1, arista2);
 	 }
 	 
-	public boolean existeSendero(String i, String j)
-	{
-		int arista1, arista2;
-		arista1= verificarEstacion(i);
-		arista2= verificarEstacion(j);
-//		verificarEstacionesDistintas(i, j);
-		return existeArista(arista1, arista2);
-			
-	}
+//	public boolean existeSendero(String i, String j)
+//	{
+//		int arista1, arista2;
+//		arista1= verificarEstacion(i);
+//		arista2= verificarEstacion(j);
+////		verificarEstacionesDistintas(i, j);
+//		return existeArista(arista1, arista2);
+//			
+//	}
 	
 	public int tamano()
 	{
@@ -154,20 +165,20 @@ public class Grafo
         }
 	}
 	
-	 private void darPeso (int i, int j, int peso)
-	{
-
-		 if (peso <= 0 || peso > 10) {
-			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos, 0 o mayores a 10.");
-		 }	 
-				impacto [i][j] = peso;
-				impacto [j][i] = peso;
-	
-	}
+//	 private void darPeso (int i, int j, int peso)
+//	{
+//
+//		 if (peso <= 0 || peso > 10) {
+//			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos, 0 o mayores a 10.");
+//		 }	 
+//				impacto [i][j] = peso;
+//				impacto [j][i] = peso;
+//	
+//	}
 
 	private void verificarPeso(int peso) {
-		if (peso <= 0) {
-			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos o 0");
+		if (peso <= 0 || peso > 10) {
+			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos , 0 o mayores a 10");
 		 }
 	}
 	
@@ -189,6 +200,28 @@ public class Grafo
 	{
 		return aristasSenderos[i][j];
 	}
+	
+	public boolean existeSendero(String estacion1, String estacion2)
+	{
+		Arista nueva = new Arista(estacion1, estacion2);
+		return this.senderos.contains(nueva);
+	}
+	
+	private int darSendero(String estacion1, String estacion2)
+	{
+		Arista nueva = new Arista(estacion1, estacion2);
+		return senderos.indexOf(nueva);
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	// acá agregué estos temporales para que muestre todo impreso en consola 
 	
@@ -268,6 +301,9 @@ public class Grafo
 					}
 				}
 			}
+			fos.close();
+	        osw.close();
+	        writer.close();
 			
 		} catch (IOException e) {
 			System.err.println("Error al guardar el archivo: " + e.getMessage());
@@ -310,10 +346,14 @@ public class Grafo
 	        		this.conectarEstaciones(est1, est2, peso);
 	        	}
 	        }
+	        fis.close();
+	        isr.close();
+	        reader.close();
 			
 		}catch (IOException e) {
 			System.err.println("Error al leer el archivo: " + e.getMessage());
 		}
+		avisarObserver();
 		
 	}
 	

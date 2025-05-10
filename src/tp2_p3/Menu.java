@@ -7,12 +7,15 @@ import java.awt.Graphics;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.io.File;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
 
 public class Menu {
 
@@ -55,7 +58,7 @@ public class Menu {
 		
 		JPanel fondo = agregarFondo(menuImagen);
 		
-        JPanel panel = new JPanel(new GridLayout(3, 1, 10, 10)); 
+        JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10)); 
         panel.setOpaque(false);
 
         //Boton de Reglas
@@ -78,6 +81,11 @@ public class Menu {
         JButton iniciar = new JButton("Comenzar");
         iniciar.addActionListener(e -> iniciarPrograma());
         panel.add(iniciar);
+        
+        //Boton de carga de archivo txt
+        JButton cargarArchButton = new JButton("Cargar grafo");
+        cargarArchButton.addActionListener(e -> cargarGrafoDesdeArchivo());
+        panel.add(cargarArchButton);
         
         fondo.add(panel);
         frame.getContentPane().add(fondo); 
@@ -114,4 +122,23 @@ public class Menu {
 	            fondo.setLayout(new GridBagLayout());
 	    	return fondo;
 	    }
+	 
+	 ////////////////////////
+	 private void cargarGrafoDesdeArchivo() {
+		 JFileChooser fileChooser = new JFileChooser();
+		 int resultado = fileChooser.showOpenDialog(frame);
+
+		 if (resultado == JFileChooser.APPROVE_OPTION) {
+			 File archivoSeleccionado = fileChooser.getSelectedFile();
+			 Grafo grafo = new Grafo(100); // O cantidad dinámica si lo tenés
+			 grafo.cargarDesdeArchivo(archivoSeleccionado.getAbsolutePath());
+
+			 Vista vista = new Vista(grafo); // <-- Tenés que tener este constructor
+			 Component contenidoVista = vista.getFrame();
+
+
+			 actualizarPantalla(contenidoVista);
+			 vista.refrescarMarcadores();
+		 }
+	 }
 }

@@ -83,7 +83,7 @@ public class Mapa extends JPanel implements Observer{
 		actualizarEstaciones(grafo);
 	}
 
-	private void actualizarEstaciones(Grafo grafo) {
+	public void actualizarEstaciones(Grafo grafo) {
 		ArrayList <Coordinate> ListadoCoordenadas = grafo.listadoCoordenadas();
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
@@ -102,13 +102,17 @@ public class Mapa extends JPanel implements Observer{
 		// Y también cada sendero
 		for (int i = 0; i < grafo.listadoEstaciones().size(); i++) {
 			for (int j = i+1; j < grafo.listadoEstaciones().size(); j++) {
-				if (grafo.existeSendero(i, j)) {
+				if (grafo.existeSendero(grafo.getNombreEstacion(i), grafo.getNombreEstacion(j))) {
 					String e1 = grafo.getNombreEstacion(i);
 					String e2 = grafo.getNombreEstacion(j);
 					dibujarSendero(e1, e2);
 				}
 			}
 		}
+	}
+	
+	public void removerMarcas() {
+	    mapa.removeAllMapMarkers();
 	}
 	
 }
