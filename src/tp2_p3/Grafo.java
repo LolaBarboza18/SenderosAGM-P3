@@ -68,9 +68,10 @@ public class Grafo
 	public void conectarEstaciones(String estacion1, String estacion2, int peso) 
 	{
 		int arista1, arista2;
-	
-		arista1= verificarEstacion(estacion1);
-		arista2= verificarEstacion(estacion2);
+	//CUANDO ELIMINE LA MATRIZ DE ARISTAS, CAMBIAR EL METODO POR VERIFICAR EXISTE ESTACION
+		//COMBINAR POSICION ESTACION Y VERIFICAR POSICION ESTACION
+		arista1= posicionEstacion(estacion1);
+		arista2= posicionEstacion(estacion2);
 		verificarEstacionesDistintas(estacion1, estacion2);
 //		darPeso(arista1, arista2, peso);
 //		agregarArista(arista1, arista2);
@@ -88,11 +89,17 @@ public class Grafo
 	}
 	
 	 public void eliminarSendero(String estacion1, String estacion2) {
-			int arista1, arista2;
-			arista1= verificarEstacion(estacion1);
-			arista2= verificarEstacion(estacion2);
+//			int arista1, arista2;
+//			arista1= posicionEstacion(estacion1);
+//			arista2= posicionEstacion(estacion2);
 			verificarEstacionesDistintas(estacion1, estacion2);
-			eliminarArista(arista1, arista2);
+//			eliminarArista(arista1, arista2);
+			if (existeSendero(estacion1, estacion2)) {
+				int posicion = darSendero(estacion1, estacion2);
+				senderos.remove(posicion);
+				
+				
+			}
 	 }
 	 
 //	public boolean existeSendero(String i, String j)
@@ -107,17 +114,17 @@ public class Grafo
 	
 	public int tamano()
 	{
-		return aristasSenderos.length;
+		return ListaEstaciones.size();
 	}
 	
 	public Set<Integer> vecinos(String estacion)
 	{
-		int i = verificarEstacion(estacion);
+		int i = posicionEstacion(estacion);
 		
 		Set<Integer> ret = new HashSet<Integer>();
 		for(int j = 0; j < this.tamano(); ++j) if( i != j )
 		{
-			if( this.existeArista(i,j) )
+			if( this.existeSendero(ListaEstaciones.get(i),ListaEstaciones.get(j)) )
 				ret.add(j);
 		}
 		
@@ -129,6 +136,8 @@ public class Grafo
 		return ListaEstaciones.contains(estacion);
 	}
 	
+//	public Arista darSendero(string estacion1)
+	
 	private void estacionesRepetidas(String es)
 	{
 		int posicion = ListaEstaciones.indexOf(es);
@@ -138,10 +147,10 @@ public class Grafo
 	
 	}
 	
-	private int verificarEstacion(String estacion)
+	private int posicionEstacion(String estacion)
 	{
 		int posicion = ListaEstaciones.indexOf(estacion);
-		verificarPosicion(posicion); 
+		verificarPosicionEstacion(posicion); 
         return posicion;
         
 	}
@@ -160,7 +169,7 @@ public class Grafo
 	
 
 
-	private void verificarPosicion(int posicion) {
+	private void verificarPosicionEstacion(int posicion) {
 		if (posicion == -1) {
 			throw new IllegalArgumentException("La estación ingresada es invalida");
         }
@@ -183,24 +192,24 @@ public class Grafo
 		 }
 	}
 	
-	 private void agregarArista(int i, int j)
-	{
-		aristasSenderos[i][j] = true;
-		aristasSenderos[j][i] = true;
-	}
+//	 private void agregarArista(int i, int j)
+//	{
+//		aristasSenderos[i][j] = true;
+//		aristasSenderos[j][i] = true;
+//	}
 
 
 
-	private void eliminarArista(int i, int j)
-	{
-		aristasSenderos[i][j] = false;
-		aristasSenderos[j][i] = false;
-	}
+//	private void eliminarArista(int i, int j)
+//	{
+//		aristasSenderos[i][j] = false;
+//		aristasSenderos[j][i] = false;
+//	}
 
-	private boolean existeArista(int i, int j)
-	{
-		return aristasSenderos[i][j];
-	}
+//	private boolean existeArista(int i, int j)
+//	{
+//		return aristasSenderos[i][j];
+//	}
 	
 	public boolean existeSendero(String estacion1, String estacion2)
 	{
@@ -237,10 +246,15 @@ public class Grafo
 	    System.out.println("senderos:");
 	    for (int i = 0; i < ListaEstaciones.size(); i++) {
 	        for (int j = i + 1; j < ListaEstaciones.size(); j++) {
-	            if (aristasSenderos[i][j]) {
-	                String est1 = ListaEstaciones.get(i);
-	                String est2 = ListaEstaciones.get(j);
-	                Integer peso = impacto[i][j];
+	        	 String est1 = ListaEstaciones.get(i);
+	             String est2 = ListaEstaciones.get(j);
+	        	if (existeSendero(est1,est2)) {
+	        		
+	        	  int peso = getImpacto(est1,est2);
+//	            if (aristasSenderos[i][j]) {
+//	                String est1 = ListaEstaciones.get(i);
+//	                String est2 = ListaEstaciones.get(j);
+//	                Integer peso = impacto[i][j];
 	                System.out.println(est1 + " <--> " + est2 + " (impacto: " + peso + ")");
 	            }
 	        }
@@ -269,8 +283,9 @@ public class Grafo
 	    return aristasSenderos[i][j];
 	}
 	// Devuelve el peso entre dos vertices
-	public int getImpacto(int i, int j) {
-	    return impacto[i][j];
+	public int getImpacto(String e1, String e2) {
+	   int posicion = darSendero(e1, e2);
+	   return senderos.get(posicion).darPeso();	   
 	}
 	// nombre de la estación según el indice de la mat
 	public String getNombreEstacion(int i) {

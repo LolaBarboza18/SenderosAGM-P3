@@ -1,25 +1,48 @@
 package tp2_p3;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class AGM {
 
-	private Grafo grafo;
+	private Grafo agm;
 	
-	public AGM (Grafo grafo) {
-		this.grafo = grafo;
+	public AGM (Grafo original) {
+		this.agm = new Grafo (original.tamano());
+        for (int i = 0; i < original.tamano(); i++) {
+            agm.agregarEstacionSinCoordenada(original.getNombreEstacion(i));
+            
+        }
+        construirAGM(original);
 	}
 	
-	//Suma el peso de las aristas seleccionadas
-	public int impactoTotal() {
-		return 0;
+	public void construirAGM(Grafo original)
+	{
+		this.agm= Kruskal.generarAGM(original, agm);
 	}
 	
-	//devuelve una lista de los pares de estaciones 
-	public List<String[]> conexiones(){
-		List<String[]> lista = new ArrayList();
-		
-		return lista;
-	}
+	
+    public static void main(String[] args) {
+    	Grafo original = new Grafo(5);
+
+        original.agregarEstacionSinCoordenada("A");
+        original.agregarEstacionSinCoordenada("B");
+        original.agregarEstacionSinCoordenada("C");
+        original.agregarEstacionSinCoordenada("D");
+        original.agregarEstacionSinCoordenada("E");
+
+        original.conectarEstaciones("A", "B", 4);
+        original.conectarEstaciones("A", "C", 1);
+        original.conectarEstaciones("B", "C", 3);
+        original.conectarEstaciones("B", "D", 2);
+        original.conectarEstaciones("C", "D", 5);
+        original.conectarEstaciones("D", "E", 7);
+        original.conectarEstaciones("C", "E", 8);
+        
+        original.mostrarSenderos();
+        
+        AGM prueba= new AGM(original);
+       
+        System.out.println(" AGM (Kruskal)");
+        prueba.agm.mostrarEstaciones();
+        prueba.agm.mostrarSenderos();
+        }
 }
