@@ -90,18 +90,9 @@ public class Vista {
 		// Primero borrás todo
 	    mapa.removerMarcas();
 	    //actualizar estaciones
-	    mapa.actualizarEstaciones(grafo);
-	    // Y también cada sendero
-	    for (int i = 0; i < grafo.listadoEstaciones().size(); i++) {
-	        for (int j = i+1; j < grafo.listadoEstaciones().size(); j++) {
-	            if (grafo.existeSendero(i, j)) {
-	                String e1 = grafo.getNombreEstacion(i);
-	                String e2 = grafo.getNombreEstacion(j);
-	                mapa.dibujarSendero(e1, e2);
-	            }
-	        }
-	    }
-	    cargaDeDatos.actualizarCombos();
+	    mapa.actualizar(grafo);
+	   
+	    cargaDeDatos.actualizar(grafo);
 	}
 }
 

@@ -130,10 +130,10 @@ public class Menu {
 
 		 if (resultado == JFileChooser.APPROVE_OPTION) {
 			 File archivoSeleccionado = fileChooser.getSelectedFile();
-			 Grafo grafo = new Grafo(100); // O cantidad dinámica si lo tenés
+			 Grafo grafo = new Grafo(100); 
 			 grafo.cargarDesdeArchivo(archivoSeleccionado.getAbsolutePath());
 
-			 Vista vista = new Vista(grafo); // <-- Tenés que tener este constructor
+			 Vista vista = new Vista(grafo); 
 			 Component contenidoVista = vista.getFrame();
 
 

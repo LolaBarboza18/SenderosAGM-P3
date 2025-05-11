@@ -67,6 +67,7 @@ public class Mapa extends JPanel implements Observer{
 		if (c1 != null && c2 != null) {
 			mapa.addMapPolygon(new MapPolygonImpl(c1, c2, c1));
 			mapa.repaint();
+			System.out.println("fsdgsdg");
 		}
 	}
 
@@ -83,7 +84,7 @@ public class Mapa extends JPanel implements Observer{
 		actualizarEstaciones(grafo);
 	}
 
-	public void actualizarEstaciones(Grafo grafo) {
+	private void actualizarEstaciones(Grafo grafo) {
 		ArrayList <Coordinate> ListadoCoordenadas = grafo.listadoCoordenadas();
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
@@ -94,22 +95,22 @@ public class Mapa extends JPanel implements Observer{
 	}
 	
 	///////////////////////////
-	public void refrescarMarcadores() {
-		// Primero borrás todo
-		mapa.removeAllMapMarkers();
-		//actualizar estaciones
-		actualizarEstaciones(grafo);
-		// Y también cada sendero
-		for (int i = 0; i < grafo.listadoEstaciones().size(); i++) {
-			for (int j = i+1; j < grafo.listadoEstaciones().size(); j++) {
-				if (grafo.existeSendero(grafo.getNombreEstacion(i), grafo.getNombreEstacion(j))) {
-					String e1 = grafo.getNombreEstacion(i);
-					String e2 = grafo.getNombreEstacion(j);
-					dibujarSendero(e1, e2);
-				}
-			}
-		}
-	}
+//	public void refrescarMarcadores() {
+//		// Primero borrás todo
+//		mapa.removeAllMapMarkers();
+//		//actualizar estaciones
+//		actualizarEstaciones(grafo);
+//		// Y también cada sendero
+//		for (int i = 0; i < grafo.listadoEstaciones().size(); i++) {
+//			for (int j = i+1; j < grafo.listadoEstaciones().size(); j++) {
+//				if (grafo.existeSendero(grafo.getNombreEstacion(i), grafo.getNombreEstacion(j))) {
+//					String e1 = grafo.getNombreEstacion(i);
+//					String e2 = grafo.getNombreEstacion(j);
+//					dibujarSendero(e1, e2);
+//				}
+//			}
+//		}
+//	}
 	
 	public void removerMarcas() {
 	    mapa.removeAllMapMarkers();

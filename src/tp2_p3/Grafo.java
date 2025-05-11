@@ -9,6 +9,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import org.openstreetmap.gui.jmapviewer.Coordinate;
@@ -292,18 +293,14 @@ public class Grafo
 			} 
 			
 			writer.write("SENDEROS\n");
-			for (int i = 0; i < ListaEstaciones.size(); i++) {
-				for (int j = i + 1; j < ListaEstaciones.size(); j++) {
-					if (aristasSenderos[i][j]) {
-						String est1 = ListaEstaciones.get(i);
-						String est2 = ListaEstaciones.get(j);
-						writer.write(est1 + ";" + est2 + ";" + impacto[i][j] + "\n");
-					}
-				}
-			}
-			fos.close();
-	        osw.close();
-	        writer.close();
+			for (Arista a : senderos) {
+	            ArrayList<String> estaciones = new ArrayList<>(a.darEstaciones());
+	            Collections.sort(estaciones);
+	            writer.write(estaciones.get(0) + ";" + estaciones.get(1) + ";" + a.darPeso() + "\n");
+	        }
+//			fos.close();
+//	        osw.close();
+//	        writer.close();
 			
 		} catch (IOException e) {
 			System.err.println("Error al guardar el archivo: " + e.getMessage());
