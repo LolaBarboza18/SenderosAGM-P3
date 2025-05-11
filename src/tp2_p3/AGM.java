@@ -1,5 +1,6 @@
 package tp2_p3;
 
+import java.util.ArrayList;
 
 public class AGM {
 
@@ -14,10 +15,31 @@ public class AGM {
         construirAGM(original);
 	}
 	
-	public void construirAGM(Grafo original)
+	private void construirAGM(Grafo original)
 	{
 		this.agm= Kruskal.generarAGM(original, agm);
 	}
+	
+	  public int impactoTotal() {
+		  int total =0;
+		  ArrayList<Arista> aristas = agm.listadoAristas();
+		  for (Arista ar : aristas) {
+			  total += ar.darPeso();
+		  }
+		  
+	  return total;
+		}
+		
+
+	  public ArrayList<Arista> conexiones(){
+	  ArrayList<Arista> lista = agm.listadoAristas();
+	  
+			
+	  return lista;
+		}
+
+	
+	
 	
 	
     public static void main(String[] args) {

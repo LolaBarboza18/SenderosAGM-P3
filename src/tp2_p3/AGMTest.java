@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -45,12 +46,14 @@ public class AGMTest {
 		grafo.conectarEstaciones("Estacion1", "Estacion3", 2);
 		
 		AGM arbol = new AGM(grafo);
-		Set<String> estaciones = new HashSet<>();
-	    for (String[] conexion : arbol.conexiones()) {
-	        estaciones.add(conexion[0]);
-	        estaciones.add(conexion[1]);
-	    }
-	    assertEquals(3, estaciones.size());
+		ArrayList<Arista> estaciones = arbol.conexiones();
+		
+//		Set<String> estaciones = new HashSet<>();
+//	    for (String[] conexion : arbol.conexiones()) {
+//	        estaciones.add(conexion[0]);
+//	        estaciones.add(conexion[1]);
+//	    }
+	    assertEquals(2, estaciones.size());
 	}
 	
 	@Test
@@ -87,7 +90,7 @@ public class AGMTest {
 	    grafo.agregarEstacionSinCoordenada("A");
 	    grafo.agregarEstacionSinCoordenada("B");
 
-	    assertThrows(IllegalStateException.class, () -> new AGM(grafo));
+	    assertThrows(IllegalArgumentException.class, () -> new AGM(grafo));
 	}
 
 }

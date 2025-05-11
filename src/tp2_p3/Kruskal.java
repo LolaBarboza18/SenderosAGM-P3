@@ -32,7 +32,14 @@ public class Kruskal {
             }
 			
 		}
+        if (aristasAgregadas < n - 1) {
+            throw new IllegalArgumentException("El grafo ingresado no es conexo");
+        }
         return agm;
+        
+    }
+
+}
         
 //        
 //        while (aristasAgregadas < n - 1) {
@@ -70,6 +77,4 @@ public class Kruskal {
 //    }
 
 
-    }
 
-}
