@@ -11,7 +11,7 @@ public class GrafoTest {
 	private Grafo g;
 	@Before
 	public void setUp() {
-		g = new Grafo(5);
+		g = new Grafo(/*5*/);
 		g.agregarEstacionSinCoordenada("e1");
 		g.agregarEstacionSinCoordenada("e2");
 		g.agregarEstacionSinCoordenada("e3");

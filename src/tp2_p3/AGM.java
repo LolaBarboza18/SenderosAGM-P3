@@ -7,15 +7,15 @@ public class AGM {
 	private Grafo agm;
 	
 	public AGM (Grafo original) {
-		this.agm = new Grafo (original.tamano());
+		this.agm = new Grafo (/*original.tamano()*/);
         for (int i = 0; i < original.tamano(); i++) {
             agm.agregarEstacionSinCoordenada(original.getNombreEstacion(i));
             
         }
-        construirAGM(original);
+        construirAGMKruscal(original);
 	}
 	
-	private void construirAGM(Grafo original)
+	private void construirAGMKruscal(Grafo original)
 	{
 		this.agm= Kruskal.generarAGM(original, agm);
 	}
@@ -34,7 +34,6 @@ public class AGM {
 	  public ArrayList<Arista> conexiones(){
 	  ArrayList<Arista> lista = agm.listadoAristas();
 	  
-			
 	  return lista;
 		}
 
@@ -43,7 +42,7 @@ public class AGM {
 	
 	
     public static void main(String[] args) {
-    	Grafo original = new Grafo(5);
+    	Grafo original = new Grafo(/*5*/);
 
         original.agregarEstacionSinCoordenada("A");
         original.agregarEstacionSinCoordenada("B");

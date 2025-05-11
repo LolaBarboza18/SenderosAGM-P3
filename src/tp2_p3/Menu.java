@@ -130,7 +130,7 @@ public class Menu {
 
 		 if (resultado == JFileChooser.APPROVE_OPTION) {
 			 File archivoSeleccionado = fileChooser.getSelectedFile();
-			 Grafo grafo = new Grafo(100); 
+			 Grafo grafo = new Grafo(); 
 			 grafo.cargarDesdeArchivo(archivoSeleccionado.getAbsolutePath());
 
 			 Vista vista = new Vista(grafo); 

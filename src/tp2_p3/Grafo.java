@@ -19,19 +19,19 @@ import tp2_p3.Observer;
 public class Grafo
 {
 	// Representamos el grafo por su matriz de adyacencia
-	private boolean[][] aristasSenderos;
+//	private boolean[][] aristasSenderos;
 	private  ArrayList <String>  ListaEstaciones;
 	private  ArrayList <Coordinate>  coordenadaEstaciones;
-	private Integer [][] impacto;
+//	private Integer [][] impacto;
 	private ArrayList <Observer> observers;
 	private ArrayList <Arista> senderos;	
 
 
 	
-	public Grafo (int estaciones)
+	public Grafo (/*int estaciones*/)
 	{
-		aristasSenderos = new boolean[estaciones][estaciones];
-		impacto = new Integer [estaciones][estaciones];
+//		aristasSenderos = new boolean[estaciones][estaciones];
+//		impacto = new Integer [estaciones][estaciones];
 		ListaEstaciones = new ArrayList <String>();
 		coordenadaEstaciones = new ArrayList <Coordinate>();
 		senderos = new ArrayList <Arista>();
@@ -70,8 +70,10 @@ public class Grafo
 		int arista1, arista2;
 	//CUANDO ELIMINE LA MATRIZ DE ARISTAS, CAMBIAR EL METODO POR VERIFICAR EXISTE ESTACION
 		//COMBINAR POSICION ESTACION Y VERIFICAR POSICION ESTACION
-		arista1= posicionEstacion(estacion1);
-		arista2= posicionEstacion(estacion2);
+//		arista1= posicionEstacion(estacion1);
+//		arista2= posicionEstacion(estacion2);
+		existeEstacion(estacion1);
+		existeEstacion(estacion2);
 		verificarEstacionesDistintas(estacion1, estacion2);
 //		darPeso(arista1, arista2, peso);
 //		agregarArista(arista1, arista2);
@@ -96,33 +98,26 @@ public class Grafo
 //			eliminarArista(arista1, arista2);
 			if (existeSendero(estacion1, estacion2)) {
 				int posicion = darSendero(estacion1, estacion2);
-				senderos.remove(posicion);
-				
-				
+				senderos.remove(posicion);				
 			}
 	 }
 	 
-//	public boolean existeSendero(String i, String j)
-//	{
-//		int arista1, arista2;
-//		arista1= verificarEstacion(i);
-//		arista2= verificarEstacion(j);
-////		verificarEstacionesDistintas(i, j);
-//		return existeArista(arista1, arista2);
-//			
-//	}
+
 	
 	public int tamano()
 	{
 		return ListaEstaciones.size();
 	}
 	
+	// LA NECESITAMOS???
+	
 	public Set<Integer> vecinos(String estacion)
 	{
+		existeEstacion(estacion);
 		int i = posicionEstacion(estacion);
 		
 		Set<Integer> ret = new HashSet<Integer>();
-		for(int j = 0; j < this.tamano(); ++j) if( i != j )
+		for(int j = 0; j < this.tamano(); ++j)
 		{
 			if( this.existeSendero(ListaEstaciones.get(i),ListaEstaciones.get(j)) )
 				ret.add(j);
@@ -131,12 +126,16 @@ public class Grafo
 		return ret;		
 	}
 	
-	public boolean existeEstacion(String estacion)
+	public void existeEstacion(String estacion)
 	{
-		return ListaEstaciones.contains(estacion);
+		int posicion = ListaEstaciones.indexOf(estacion);
+		if (posicion == -1) {
+			throw new IllegalArgumentException("La estación ingresada es invalida");
+	    }
+//		return ListaEstaciones.contains(estacion);
 	}
 	
-//	public Arista darSendero(string estacion1)
+
 	
 	private void estacionesRepetidas(String es)
 	{
@@ -150,7 +149,7 @@ public class Grafo
 	public int posicionEstacion(String estacion)
 	{
 		int posicion = ListaEstaciones.indexOf(estacion);
-		verificarPosicionEstacion(posicion); 
+		//verificarPosicionEstacion(posicion); 
         return posicion;
         
 	}
@@ -167,49 +166,13 @@ public class Grafo
 			throw new IllegalArgumentException("No se permiten loops: (" + i + ", " + j + ")");
 	}
 	
-
-
-	private void verificarPosicionEstacion(int posicion) {
-		if (posicion == -1) {
-			throw new IllegalArgumentException("La estación ingresada es invalida");
-        }
-	}
-	
-//	 private void darPeso (int i, int j, int peso)
-//	{
-//
-//		 if (peso <= 0 || peso > 10) {
-//			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos, 0 o mayores a 10.");
-//		 }	 
-//				impacto [i][j] = peso;
-//				impacto [j][i] = peso;
-//	
-//	}
-
 	private void verificarPeso(int peso) {
 		if (peso <= 0 || peso > 10) {
 			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos , 0 o mayores a 10");
 		 }
 	}
 	
-//	 private void agregarArista(int i, int j)
-//	{
-//		aristasSenderos[i][j] = true;
-//		aristasSenderos[j][i] = true;
-//	}
 
-
-
-//	private void eliminarArista(int i, int j)
-//	{
-//		aristasSenderos[i][j] = false;
-//		aristasSenderos[j][i] = false;
-//	}
-
-//	private boolean existeArista(int i, int j)
-//	{
-//		return aristasSenderos[i][j];
-//	}
 	
 	public boolean existeSendero(String estacion1, String estacion2)
 	{
@@ -223,17 +186,6 @@ public class Grafo
 		return senderos.indexOf(nueva);
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	// acá agregué estos temporales para que muestre todo impreso en consola 
 	
 	public void mostrarEstaciones() {
 	    System.out.println("estaciones:");
@@ -287,9 +239,9 @@ public class Grafo
 	
 	////
 	// para kruskal si hay sendero
-	public boolean existeSendero(int i, int j) {
-	    return aristasSenderos[i][j];
-	}
+//	public boolean existeSendero(int i, int j) {
+//	    return aristasSenderos[i][j];
+//	}
 	// Devuelve el peso entre dos vertices
 	public int getImpacto(String e1, String e2) {
 	   int posicion = darSendero(e1, e2);
@@ -377,4 +329,51 @@ public class Grafo
 		
 	}
 	
+	
+//	public boolean existeSendero(String i, String j)
+//	{
+//		int arista1, arista2;
+//		arista1= verificarEstacion(i);
+//		arista2= verificarEstacion(j);
+////		verificarEstacionesDistintas(i, j);
+//		return existeArista(arista1, arista2);
+//			
+//	}
+	
+//	private void verificarPosicionEstacion(int posicion) {
+//	if (posicion == -1) {
+//		throw new IllegalArgumentException("La estación ingresada es invalida");
+//    }
+//}
+
+// private void darPeso (int i, int j, int peso)
+//{
+//
+//	 if (peso <= 0 || peso > 10) {
+//		 throw new IllegalArgumentException("No se pueden ingresar pesos negativos, 0 o mayores a 10.");
+//	 }	 
+//			impacto [i][j] = peso;
+//			impacto [j][i] = peso;
+//
+//}
+	
+	
+//	 private void agregarArista(int i, int j)
+//	{
+//		aristasSenderos[i][j] = true;
+//		aristasSenderos[j][i] = true;
+//	}
+
+
+
+//	private void eliminarArista(int i, int j)
+//	{
+//		aristasSenderos[i][j] = false;
+//		aristasSenderos[j][i] = false;
+//	}
+
+//	private boolean existeArista(int i, int j)
+//	{
+//		return aristasSenderos[i][j];
+//	}
 }

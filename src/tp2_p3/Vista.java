@@ -32,7 +32,7 @@ public class Vista {
 	 * Create the application.
 	 */
 	public Vista() {
-		grafo = new Grafo(100); 
+		grafo = new Grafo(); 
 		mapa = new Mapa( grafo);
 		
 		cargaDeDatos = new CargaDeDatos(mapa, grafo);
