@@ -147,7 +147,7 @@ public class Grafo
 	
 	}
 	
-	private int posicionEstacion(String estacion)
+	public int posicionEstacion(String estacion)
 	{
 		int posicion = ListaEstaciones.indexOf(estacion);
 		verificarPosicionEstacion(posicion); 
@@ -275,6 +275,14 @@ public class Grafo
 			ListadoCoordenadas.add(coord);
 		}
 		return ListadoCoordenadas;
+	}
+	
+	public ArrayList <Arista> listadoAristas(){
+		ArrayList <Arista> ListadoAristas = new ArrayList <Arista>();
+		for (Arista ar : senderos) {
+			ListadoAristas.add(ar);
+		}
+		return ListadoAristas;
 	}
 	
 	////

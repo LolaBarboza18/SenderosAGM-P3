@@ -27,17 +27,7 @@ public class Arista implements Comparable <Arista>{
 //	{
 //		this.peso = p;
 //	}
-	
-	public boolean equals(Arista otra) 
-	{ 
-		if (otra != null) {
-			HashSet<String> estacionesPropias = darEstaciones();
-			return estacionesPropias.equals(otra.darEstaciones());	
-		}
-		return false;
-
-	}
-	
+		
 	
 	@Override
 	public int hashCode() {
