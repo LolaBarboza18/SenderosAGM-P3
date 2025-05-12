@@ -35,5 +35,8 @@ public class AGM {
 	  
 	  return lista;
 		}	
-	
+	public Grafo devolverAGM()
+	{
+		return this.agm;
+	}
 }
