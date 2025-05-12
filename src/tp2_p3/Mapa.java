@@ -67,7 +67,6 @@ public class Mapa extends JPanel implements Observer{
 		if (c1 != null && c2 != null) {
 			mapa.addMapPolygon(new MapPolygonImpl(c1, c2, c1));
 			mapa.repaint();
-			System.out.println("fsdgsdg");
 		}
 	}
 

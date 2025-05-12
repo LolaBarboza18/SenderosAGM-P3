@@ -20,9 +20,9 @@ public class CargaDeDatos extends JPanel implements Observer{
 	//
 	private JButton botonGuardarGrafo;
 
-	public CargaDeDatos(Mapa mapa, Grafo grafo) {
-		this.mapa = mapa;
-		this.grafo = grafo;
+	public CargaDeDatos(Mapa m, Grafo g) {
+		this.mapa = m;
+		this.grafo = g;
 
 		setLayout(new GridLayout(5, 2, 10, 10));
 
@@ -55,18 +55,10 @@ public class CargaDeDatos extends JPanel implements Observer{
 			botonGuardarGrafo.addActionListener(new ActionListener() {
 				@Override
 			    public void actionPerformed(ActionEvent e) {
-			        JFileChooser fc = new JFileChooser();
-			        fc.setDialogTitle("Guardar grafo en...");
-			        int opcion = fc.showSaveDialog(CargaDeDatos.this); 
-
-			        if (opcion == JFileChooser.APPROVE_OPTION) {
-			            File archivo = fc.getSelectedFile();
-			            grafo.guardarEnArchivo(archivo.getAbsolutePath());
-			            JOptionPane.showMessageDialog(CargaDeDatos.this,
-			                "Grafo guardado en:\n" + archivo.getAbsolutePath(),
-			                "Éxito", JOptionPane.INFORMATION_MESSAGE);
-			        }
+			        guardarGrafo(grafo);
 			    }
+
+
 			});
 				
 
@@ -82,6 +74,28 @@ public class CargaDeDatos extends JPanel implements Observer{
 		}
 	}
 	
+	@Override
+	public void actualizar(Grafo grafo) {
+		actualizarCombos();
+		
+		actualizarSenderos(grafo);
+		
+		
+	}
+	
+	private void guardarGrafo(Grafo grafo) {
+		JFileChooser fc = new JFileChooser();
+        fc.setDialogTitle("Guardar grafo en...");
+        int opcion = fc.showSaveDialog(CargaDeDatos.this); 
+
+        if (opcion == JFileChooser.APPROVE_OPTION) {
+            File archivo = fc.getSelectedFile();
+            grafo.guardarEnArchivo(archivo.getAbsolutePath());
+            JOptionPane.showMessageDialog(CargaDeDatos.this,
+                "Grafo guardado en:\n" + archivo.getAbsolutePath(),
+                "Éxito", JOptionPane.INFORMATION_MESSAGE);
+        }
+	}
 	private void conectarEstaciones() {
 	    String est1 = (String) comboEst1.getSelectedItem();
 	    String est2 = (String) comboEst2.getSelectedItem();
@@ -95,14 +109,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 
 
 
-	@Override
-	public void actualizar(Grafo grafo) {
-		actualizarCombos();
-		
-		actualizarSenderos(grafo);
-		
-		
-	}
+
 
 	private void actualizarSenderos(Grafo grafo) {
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
