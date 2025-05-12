@@ -20,6 +20,20 @@ public class AGM {
 		this.agm= Kruskal.generarAGM(original, agm);
 	}
 	
+	//No se Pueden dos constructores pero este es el PRIM
+//	public AGM (Grafo original) {
+//		this.agm = new Grafo (/*original.tamano()*/);
+//        for (int i = 0; i < original.tamano(); i++) {
+//            agm.agregarEstacionSinCoordenada(original.getNombreEstacion(i));
+//            
+//        }
+//        construirAGMPrim(original);
+//	}
+	
+	private void construirAGMPrim(Grafo original)
+	{
+		this.agm= Prim.generarPrim(original);
+	}
 	  public int impactoTotal() {
 		  int total =0;
 		  ArrayList<Arista> aristas = agm.listadoAristas();
