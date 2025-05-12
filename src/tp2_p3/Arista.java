@@ -28,6 +28,10 @@ public class Arista implements Comparable <Arista>{
 //		this.peso = p;
 //	}
 		
+	// nuevo met para Prim
+	public boolean contieneEstaciones(String est1, String est2) {
+	    return estaciones.contains(est1) && estaciones.contains(est2);
+	}
 	
 	@Override
 	public int hashCode() {

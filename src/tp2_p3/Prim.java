@@ -1,65 +1,69 @@
 package tp2_p3;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.PriorityQueue;
+
 public class Prim {
 
-//	public static Grafo aplicarPrim(Grafo grafoOriginal) {
-//        int n = grafoOriginal.tamano();
-//        boolean[] visitado = new boolean[n];
-//        int[] minCosto = new int[n];         
-//        int[] padre = new int[n];  // guarda desde que estacion se conecto la estacion actual         
-//
-//        // Inicializar
-//        for (int i = 0; i < n; i++) {
-//            minCosto[i] = 11;
-//            padre[i] = -1;
-//        }
-//
-//        minCosto[0] = 0; // Comenzamos desde el la primer arista
-//
-//        for (int i = 0; i < n - 1; i++) {
-//            int estacionActual = -1;
-//
-//            // Buscar el aristas no visitado (del array diga false) con menor coste
-//            for (int j = 0; j < n; j++) {
-//                if (visitado[j] == false && (estacionActual  == -1 || minCosto[j] < minCosto[estacionActual])) {
-//                	estacionActual  = j;
-//                }
-//            }
-//
-//            visitado[estacionActual] = true;
-//
-//            // Actualizar costos de los vecinos de u
-//            for (int estacionVecina  : grafoOriginal.vecinos(grafoOriginal.getNombreEstacion(estacionActual))) {
-//                int peso = grafoOriginal.getImpacto(estacionActual, estacionVecina);
-//                if (visitado[estacionVecina ] == false && peso < minCosto[estacionVecina]) {
-//                    minCosto[estacionVecina] = peso;
-//                    padre[estacionVecina] = estacionActual;
-//                }
-//            }
-//        }
-//
-//        // Crear grafo AGM para returnearlo 
-//        //Poner las estaciones
-//        Grafo grafoPrim = new Grafo(n);
-//        for (int i = 0; i < n; i++) {
-//            grafoPrim.agregarEstacionSinCoordenada(grafoOriginal.getNombreEstacion(i));
-//        }
-//
-//        // Agregar el sendero del nuevo grafoAGM
-//        for (int i = 1; i < n; i++) {
-//            int desde = padre[i];
-//            int hasta = i;
-//            int peso = grafoOriginal.getImpacto(desde, hasta);
-//
-//            grafoPrim.conectarEstaciones(grafoOriginal.getNombreEstacion(desde),grafoOriginal.getNombreEstacion(hasta),peso);
-//        }
-//        return grafoPrim;
-//    }
+	public static Grafo generarPrim(Grafo grafoOriginal) {
+        int n = grafoOriginal.tamano();
+        Grafo grafoPrim = new Grafo();
+
+        // Agregar estaciones al nuevo grafo
+        for (int i = 0; i < n; i++) {
+            grafoPrim.agregarEstacionSinCoordenada(grafoOriginal.getNombreEstacion(i));
+        }
+
+        Set<String> visitados = new HashSet<>();
+        PriorityQueue<Arista> aristasCandidatas = new PriorityQueue<>();  // cola de prioridad
+
+        // empieza desde la estación 0
+        String estacionInicial = grafoOriginal.getNombreEstacion(0);
+        visitados.add(estacionInicial);
+
+        // Agregamos las aristas desde la primer estacion
+        for (int vecino : grafoOriginal.vecinos(estacionInicial)) {
+            String estacionVecina = grafoOriginal.getNombreEstacion(vecino);
+            Arista a = new Arista(estacionInicial, estacionVecina);
+            a.agregarPeso(grafoOriginal.getImpacto(estacionInicial, estacionVecina));
+            aristasCandidatas.add(a);  // agregamos a la cola de prioridad
+        }
+
+        while (visitados.size() < n && !aristasCandidatas.isEmpty()) {
+            Arista menor = aristasCandidatas.poll();  // saca la arista de menor peso eficientemente
+
+            List<String> estaciones = new ArrayList<>(menor.darEstaciones());
+            String u = estaciones.get(0);
+            String v = estaciones.get(1);
+
+            String nuevaEstacion = visitados.contains(u) ? v : u;
+
+            if (visitados.contains(nuevaEstacion)) continue;
+
+            grafoPrim.conectarEstaciones(u, v, menor.darPeso());
+            visitados.add(nuevaEstacion);
+
+            // Nuevas aristas desde la nueva estación
+            for (int vecino : grafoOriginal.vecinos(nuevaEstacion)) {
+                String vecinoNombre = grafoOriginal.getNombreEstacion(vecino);
+                if (!visitados.contains(vecinoNombre)) {
+                    Arista nuevaArista = new Arista(nuevaEstacion, vecinoNombre);
+                    nuevaArista.agregarPeso(grafoOriginal.getImpacto(nuevaEstacion, vecinoNombre));
+                    aristasCandidatas.add(nuevaArista);  // se agrega a la cola
+                }
+            }
+        }
+
+        return grafoPrim;
+    }
 
   
 //ejemplo 	
 //	public static void main(String[] args){
-//    	Grafo grafo = new Grafo(5); 
+//    	Grafo grafo = new Grafo(); 
 //    	grafo.agregarEstacionSinCoordenada("A");
 //    	grafo.agregarEstacionSinCoordenada("B");
 //    	grafo.agregarEstacionSinCoordenada("C");
@@ -76,7 +80,7 @@ public class Prim {
 //    	grafo.conectarEstaciones("C", "E", 10);
 //    	grafo.conectarEstaciones("D", "E", 2);
 //
-//    	Grafo mst = Prim.aplicarPrim(grafo);
+//    	Grafo mst = Prim.generarPrim(grafo);
 //    	System.out.println(mst);
 //
 //    	System.out.println(" AGM (Prim)");

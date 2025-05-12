@@ -238,21 +238,22 @@ public class Grafo
 	}
 	
 	////
-	// para kruskal si hay sendero
-//	public boolean existeSendero(int i, int j) {
-//	    return aristasSenderos[i][j];
-//	}
-	// Devuelve el peso entre dos vertices
-	public int getImpacto(String e1, String e2) {
-	   int posicion = darSendero(e1, e2);
-	   return senderos.get(posicion).darPeso();	   
-	}
-	// nombre de la estación según el indice de la mat
-	public String getNombreEstacion(int i) {
-	    return ListaEstaciones.get(i);
-	}
-	////
-	////
+	// para kruskal/prim nuevo
+		// Devuelve el peso entre dos vertices Mejorado nofuncionaba bien
+		public int getImpacto(String estacion1, String estacion2) {
+		    for (Arista a : senderos) {
+		        if (a.contieneEstaciones(estacion1, estacion2)) {
+		            return a.darPeso(); // o el método correcto para obtener el peso
+		        }
+		    }
+		    throw new IllegalArgumentException("No existe un sendero entre " + estacion1 + " y " + estacion2);
+		}
+
+		// nombre de la estación según el indice de la mat
+		public String getNombreEstacion(int i) {
+		    return ListaEstaciones.get(i);
+		}
+		////
 	
 ///////Guardado en archivo.txt///////
 	public void guardarEnArchivo (String nombreDeArchivo) {
