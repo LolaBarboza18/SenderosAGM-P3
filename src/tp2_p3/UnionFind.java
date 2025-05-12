@@ -20,7 +20,7 @@ public class UnionFind {
 	
     public int raiz( int i) {
         if (padre[i] != i) {
-            padre[i] = raiz(padre[i]); // Compresión de caminos
+            padre[i] = raiz(padre[i]); 
         }
         return padre[i];
     }
@@ -33,7 +33,7 @@ public class UnionFind {
     public void union (int i, int j) {
     	int ri= raiz(i);
     	int rj= raiz(j);
-        if (ri != rj) { // Solo unimos si están en diferentes conjuntos
+        if (ri != rj) { 
             if (rango[ri] < rango[rj]) {
                 padre[ri] = rj;
             } else if (rango[ri] > rango[rj]) {

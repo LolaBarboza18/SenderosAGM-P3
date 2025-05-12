@@ -12,21 +12,7 @@ public class Vista {
 	private CargaDeDatos cargaDeDatos;
 	private Grafo grafo;
 
-	/**
-	 * Launch the application.
-	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					Vista window = new Vista();
-//					window.frame.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
+
 
 	/**
 	 * Create the application.
@@ -50,7 +36,7 @@ public class Vista {
 
 		this.cargaDeDatos = new CargaDeDatos(mapa, grafo);
 		grafo.agregarObserver(mapa);
-		grafo.agregarObserver(cargaDeDatos); // si CargaDeDatos también implementa Observer
+		grafo.agregarObserver(cargaDeDatos); 
 
 		mapa.setGrafo(grafo);
 		mapa.setPanelCarga(cargaDeDatos);
@@ -87,11 +73,9 @@ public class Vista {
 	}
 	
 	public void refrescarMarcadores() {
-		// Primero borrás todo
+
 	    mapa.removerMarcas();
-	    //actualizar estaciones
-	    mapa.actualizar(grafo);
-	   
+	    mapa.actualizar(grafo);	   
 	    cargaDeDatos.actualizar(grafo);
 	}
 }

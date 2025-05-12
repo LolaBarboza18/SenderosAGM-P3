@@ -23,12 +23,7 @@ public class Arista implements Comparable <Arista>{
 		return estacionesPropias;
 		
 	}
-//	public void darPeso (int p)
-//	{
-//		this.peso = p;
-//	}
-		
-	// nuevo met para Prim
+
 	public boolean contieneEstaciones(String est1, String est2) {
 	    return estaciones.contains(est1) && estaciones.contains(est2);
 	}
@@ -40,10 +35,10 @@ public class Arista implements Comparable <Arista>{
 
 	@Override
 	public boolean equals(Object obj) {
-	    if (this == obj) return true; // Si son el mismo objeto en memoria
-	    if (obj == null || getClass() != obj.getClass()) return false; // Verifica tipo de objeto
+	    if (this == obj) return true; 
+	    if (obj == null || getClass() != obj.getClass()) return false; 
 	    Arista otra = (Arista) obj;
-	    return this.estaciones.equals(otra.estaciones); // Compara los conjuntos de estaciones
+	    return this.estaciones.equals(otra.estaciones); 
 	}
 	
 	@Override

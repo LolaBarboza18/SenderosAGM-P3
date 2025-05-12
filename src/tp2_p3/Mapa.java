@@ -94,24 +94,6 @@ public class Mapa extends JPanel implements Observer{
 		
 	}
 	
-	///////////////////////////
-//	public void refrescarMarcadores() {
-//		// Primero borrás todo
-//		mapa.removeAllMapMarkers();
-//		//actualizar estaciones
-//		actualizarEstaciones(grafo);
-//		// Y también cada sendero
-//		for (int i = 0; i < grafo.listadoEstaciones().size(); i++) {
-//			for (int j = i+1; j < grafo.listadoEstaciones().size(); j++) {
-//				if (grafo.existeSendero(grafo.getNombreEstacion(i), grafo.getNombreEstacion(j))) {
-//					String e1 = grafo.getNombreEstacion(i);
-//					String e2 = grafo.getNombreEstacion(j);
-//					dibujarSendero(e1, e2);
-//				}
-//			}
-//		}
-//	}
-	
 	public void removerMarcas() {
 	    mapa.removeAllMapMarkers();
 	}

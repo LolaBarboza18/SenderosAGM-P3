@@ -17,33 +17,25 @@ public class KruskalTest {
         return g;
     }
 
-    private Grafo clonarVertices(Grafo original) {
-        // Kruskal.generarAGM requiere 2 grafos entonces creo uno 'agm' que ya tenga las estaciones
-        Grafo agm = new Grafo();
-        for (String est : original.listadoEstaciones()) {
-            agm.agregarEstacionSinCoordenada(est);
-        }
-        return agm;
-    }
 
     @Test
     public void kruskalCon3Test() {
         Grafo g   = crearGrafoSimpleConTresEstaciones();
-        Grafo agm = clonarVertices(g);
 
-        Grafo resultado = Kruskal.generarAGM(g, agm);
+
+        Grafo resultado = Kruskal.generarAGM(g);
 
         assertEquals("Cantidad de vértices debe mantenerse",
                      3, resultado.tamano());
-        // En el AGM, deben elegirse las aristas de peso 3 y 4
-        assertTrue(resultado.existeSendero("A", "C")); // peso 3
-        assertTrue(resultado.existeSendero("B", "C")); // peso 4
-        assertFalse(resultado.existeSendero("A", "B")); // peso 5 queda fuera
+
+        assertTrue(resultado.existeSendero("A", "C")); 
+        assertTrue(resultado.existeSendero("B", "C")); 
+        assertFalse(resultado.existeSendero("A", "B")); 
     }
 
     @Test
     public void noAgregaRamaTest() {
-        // Grafo en forma de cadena A–B–C
+
         Grafo g   = new Grafo();
         g.agregarEstacionSinCoordenada("A");
         g.agregarEstacionSinCoordenada("B");
@@ -51,8 +43,7 @@ public class KruskalTest {
         g.conectarEstaciones("A", "B", 1);
         g.conectarEstaciones("B", "C", 2);
 
-        Grafo agm = clonarVertices(g);
-        Grafo resultado = Kruskal.generarAGM(g, agm);
+        Grafo resultado = Kruskal.generarAGM(g);
 
         assertTrue(resultado.existeSendero("A", "B"));
         assertTrue(resultado.existeSendero("B", "C"));
@@ -61,7 +52,7 @@ public class KruskalTest {
 
     @Test
     public void aristasDeIgualPesoTest() {
-        // Triángulo con todos los pesos iguales
+
         Grafo g   = new Grafo();
         g.agregarEstacionSinCoordenada("X");
         g.agregarEstacionSinCoordenada("Y");
@@ -70,17 +61,15 @@ public class KruskalTest {
         g.conectarEstaciones("Y", "Z", 5);
         g.conectarEstaciones("X", "Z", 5);
 
-        Grafo agm = clonarVertices(g);
-        Grafo resultado = Kruskal.generarAGM(g, agm);
+        Grafo resultado = Kruskal.generarAGM(g);
 
-        // Debe tener exactamente 2 aristas (n-1)
         List<Arista> aristas = resultado.listadoAristas();
         assertEquals(2, aristas.size());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void grafoDesconectadoTest() {
-        // Dos componentes A–B y C–D
+
         Grafo g   = new Grafo();
         g.agregarEstacionSinCoordenada("A");
         g.agregarEstacionSinCoordenada("B");
@@ -89,9 +78,7 @@ public class KruskalTest {
         g.conectarEstaciones("A", "B", 1);
         g.conectarEstaciones("C", "D", 2);
 
-        Grafo agm = clonarVertices(g);
-        // Al no poder unir todos los nodos, debe lanzar excepción
-        Kruskal.generarAGM(g, agm);
+        Kruskal.generarAGM(g);
     }
     
 }
