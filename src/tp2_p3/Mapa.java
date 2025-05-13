@@ -1,4 +1,5 @@
 package tp2_p3;
+
 import org.openstreetmap.gui.jmapviewer.Coordinate;
 import org.openstreetmap.gui.jmapviewer.JMapViewer;
 import org.openstreetmap.gui.jmapviewer.MapMarkerDot;
@@ -8,6 +9,7 @@ import org.openstreetmap.gui.jmapviewer.interfaces.ICoordinate;
 import javax.swing.*;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Point;
 import java.awt.event.*;
 import java.util.ArrayList;
@@ -67,6 +69,24 @@ public class Mapa extends JPanel implements Observer{
 		Coordinate c2 = estaciones.get(est2);
 		if (c1 != null && c2 != null) {
 			MapPolygonImpl sendero = new MapPolygonImpl(c1, c2, c1);
+			
+			try {
+				int impacto = grafo.getImpacto(est1, est2);
+				Color color;
+				
+				if (impacto >= 1 && impacto <= 4) {
+					color = Color.GREEN; 
+				} else if (impacto >= 5 && impacto <= 7) {
+					color = Color.ORANGE; 
+				} else {
+					color = Color.RED; 
+				}
+				
+				sendero.setColor(color);
+			} catch (IllegalArgumentException ex) {
+				sendero.setColor(Color.BLACK);
+			}
+			
 			mapa.addMapPolygon(sendero);
 			senderosDibujados.add(sendero); 
 			mapa.repaint();

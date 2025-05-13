@@ -148,7 +148,6 @@ public class CargaDeDatos extends JPanel implements Observer{
 	    
 	 private void restaurarGrafo() {
 		 mapa.limpiarSenderos();
-		 mapa.actualizar(grafo);
 		 actualizarSenderos(grafo);
 	 }
 
@@ -156,21 +155,17 @@ public class CargaDeDatos extends JPanel implements Observer{
 	@Override
 	public void actualizar(Grafo grafo) {
 		actualizarCombos();
-		
 		actualizarSenderos(grafo);
-		
-		
 	}
 
 	private void actualizarSenderos(Grafo grafo) {
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
-			for (int j = 0; j < ListadoEstaciones.size(); j++) {
+			for (int j = i + 1; j < ListadoEstaciones.size(); j++) {  // Optimizado para evitar duplicación
 				if (grafo.existeSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j))){
 					mapa.dibujarSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j));
 				}
 			}
-		
 		}
 	}
 }
