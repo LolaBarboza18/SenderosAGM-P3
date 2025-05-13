@@ -1,5 +1,4 @@
 package tp2_p3;
-
 import org.openstreetmap.gui.jmapviewer.Coordinate;
 import org.openstreetmap.gui.jmapviewer.JMapViewer;
 import org.openstreetmap.gui.jmapviewer.MapMarkerDot;
@@ -21,12 +20,14 @@ public class Mapa extends JPanel implements Observer{
 	private Map<String, Coordinate> estaciones;
 	private Grafo grafo;
 	private CargaDeDatos panelCarga;
+	 private ArrayList<MapPolygonImpl> senderosDibujados;
 
 	public Mapa(Grafo g) {
 		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 		mapa = new JMapViewer();
 		estaciones = new HashMap<>();
 		grafo = g;
+		senderosDibujados = new ArrayList<>(); 
 		mapa.setZoom(5); // zoom inicial
 		mapa.setDisplayPosition(new Coordinate(-40.0, -65.0), 5); // argentina!!!
 		add(mapa, BorderLayout.CENTER);
@@ -65,7 +66,9 @@ public class Mapa extends JPanel implements Observer{
 		Coordinate c1 = estaciones.get(est1);
 		Coordinate c2 = estaciones.get(est2);
 		if (c1 != null && c2 != null) {
-			mapa.addMapPolygon(new MapPolygonImpl(c1, c2, c1));
+			MapPolygonImpl sendero = new MapPolygonImpl(c1, c2, c1);
+			mapa.addMapPolygon(sendero);
+			senderosDibujados.add(sendero); 
 			mapa.repaint();
 		}
 	}
@@ -93,8 +96,18 @@ public class Mapa extends JPanel implements Observer{
 		
 	}
 	
+
+	public void limpiarSenderos() {
+        for (MapPolygonImpl sendero : senderosDibujados) {
+            mapa.removeMapPolygon(sendero);
+        }
+        senderosDibujados.clear();
+        mapa.repaint();
+    }
+	
 	public void removerMarcas() {
 	    mapa.removeAllMapMarkers();
+	    limpiarSenderos();
 	}
 	
 }

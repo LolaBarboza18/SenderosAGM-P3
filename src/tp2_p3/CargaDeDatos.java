@@ -1,5 +1,6 @@
 package tp2_p3;
 
+
 import javax.swing.*;
 
 import java.awt.*;
@@ -19,12 +20,14 @@ public class CargaDeDatos extends JPanel implements Observer{
 	private JButton botonConectar;
 	//
 	private JButton botonGuardarGrafo;
+	private JButton botonMostrarAGM;
+	private JButton restaurarGrafoOriginal;
 
-	public CargaDeDatos(Mapa m, Grafo g) {
-		this.mapa = m;
-		this.grafo = g;
+	public CargaDeDatos(Mapa mapa, Grafo grafo) {
+		this.mapa = mapa;
+		this.grafo = grafo;
 
-		setLayout(new GridLayout(5, 2, 10, 10));
+		setLayout(new GridLayout(7, 2, 10, 10));
 
 		comboEst1 = new JComboBox<>();
 		comboEst2 = new JComboBox<>();
@@ -32,6 +35,8 @@ public class CargaDeDatos extends JPanel implements Observer{
 		botonConectar = new JButton("Conectar estaciones");
 		//
 		botonGuardarGrafo = new JButton("Guardar grafo");
+		botonMostrarAGM = new JButton("Mostrar camino mínimo");
+		restaurarGrafoOriginal = new JButton("Restarurar Grafo");
 
 		add(new JLabel("Estación 1:"));
 		add(comboEst1);
@@ -47,6 +52,21 @@ public class CargaDeDatos extends JPanel implements Observer{
 				conectarEstaciones();
 			}
 		});
+		add(new JLabel(""));
+		add(botonMostrarAGM);
+		botonMostrarAGM.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				mostrarCaminoMinimo();
+			}
+		});
+		add(new JLabel(""));
+		add(restaurarGrafoOriginal);
+		restaurarGrafoOriginal.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				restaurarGrafo();
+			}
+		});
+	  
 
 	/////
 		add(new JLabel(""));
@@ -55,10 +75,18 @@ public class CargaDeDatos extends JPanel implements Observer{
 			botonGuardarGrafo.addActionListener(new ActionListener() {
 				@Override
 			    public void actionPerformed(ActionEvent e) {
-			        guardarGrafo(grafo);
+			        JFileChooser fc = new JFileChooser();
+			        fc.setDialogTitle("Guardar grafo en...");
+			        int opcion = fc.showSaveDialog(CargaDeDatos.this); 
+
+			        if (opcion == JFileChooser.APPROVE_OPTION) {
+			            File archivo = fc.getSelectedFile();
+			            grafo.guardarEnArchivo(archivo.getAbsolutePath());
+			            JOptionPane.showMessageDialog(CargaDeDatos.this,
+			                "Grafo guardado en:\n" + archivo.getAbsolutePath(),
+			                "Éxito", JOptionPane.INFORMATION_MESSAGE);
+			        }
 			    }
-
-
 			});
 				
 
@@ -74,28 +102,6 @@ public class CargaDeDatos extends JPanel implements Observer{
 		}
 	}
 	
-	@Override
-	public void actualizar(Grafo grafo) {
-		actualizarCombos();
-		
-		actualizarSenderos(grafo);
-		
-		
-	}
-	
-	private void guardarGrafo(Grafo grafo) {
-		JFileChooser fc = new JFileChooser();
-        fc.setDialogTitle("Guardar grafo en...");
-        int opcion = fc.showSaveDialog(CargaDeDatos.this); 
-
-        if (opcion == JFileChooser.APPROVE_OPTION) {
-            File archivo = fc.getSelectedFile();
-            grafo.guardarEnArchivo(archivo.getAbsolutePath());
-            JOptionPane.showMessageDialog(CargaDeDatos.this,
-                "Grafo guardado en:\n" + archivo.getAbsolutePath(),
-                "Éxito", JOptionPane.INFORMATION_MESSAGE);
-        }
-	}
 	private void conectarEstaciones() {
 	    String est1 = (String) comboEst1.getSelectedItem();
 	    String est2 = (String) comboEst2.getSelectedItem();
@@ -107,9 +113,54 @@ public class CargaDeDatos extends JPanel implements Observer{
 	    }
 	}
 
+	 private void mostrarCaminoMinimo() {
+	        try {
+	            if (grafo.tamano() < 2) {
+	                JOptionPane.showMessageDialog(this, 
+	                    "Se necesitan al menos 2 estaciones para calcular el camino mínimo.", 
+	                    "Advertencia", JOptionPane.WARNING_MESSAGE);
+	                return;
+	            }
+	            
+	            AGM agm = new AGM();
+	            agm.construirAGMKruscal(grafo);
+	            int impactoTotal = agm.impactoTotal();
+	            ArrayList<Arista> conexionesAGM = agm.conexiones();
+	            mapa.limpiarSenderos();
+	            
+	            for (Arista arista : conexionesAGM) {
+	            	ArrayList<String> estaciones = new ArrayList<>(arista.darEstaciones());
+	                if (estaciones.size() >= 2) {
+	                    mapa.dibujarSendero(estaciones.get(0), estaciones.get(1));
+	                }
+	            }
+	            
+	            JOptionPane.showMessageDialog(this, 
+	                "Camino mínimo generado con éxito.\nImpacto ambiental total: " + impactoTotal, 
+	                "Información", JOptionPane.INFORMATION_MESSAGE);
+	            
+	        } catch (IllegalArgumentException ex) {
+	            JOptionPane.showMessageDialog(this, 
+	                "Error al generar el camino mínimo: " + ex.getMessage(), 
+	                "Error", JOptionPane.ERROR_MESSAGE);
+	        }
+	    }
+	    
+	 private void restaurarGrafo() {
+		 mapa.limpiarSenderos();
+		 mapa.actualizar(grafo);
+		 actualizarSenderos(grafo);
+	 }
 
 
-
+	@Override
+	public void actualizar(Grafo grafo) {
+		actualizarCombos();
+		
+		actualizarSenderos(grafo);
+		
+		
+	}
 
 	private void actualizarSenderos(Grafo grafo) {
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();

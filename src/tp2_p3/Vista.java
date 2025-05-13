@@ -4,6 +4,7 @@ package tp2_p3;
 import javax.swing.*;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Vista {
 
@@ -56,16 +57,8 @@ public class Vista {
 		JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapa, cargaDeDatos);
 		splitPane.setDividerLocation(500);
 		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
-
-		// este botón es temporal, después lo sacamos
-		JButton botonMostrarGrafo = new JButton("Mostrar grafo en consola");
-		botonMostrarGrafo.addActionListener(e -> {
-			grafo.mostrarEstaciones();
-			grafo.mostrarSenderos();
-		});
-
-		frame.getContentPane().add(botonMostrarGrafo, BorderLayout.SOUTH);
-
+		
+	
 	}
 
 	public Component getFrame() {
