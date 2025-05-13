@@ -12,7 +12,7 @@ public class AGM {
 		observers = new ArrayList <Observer>();
 	}
 	
-	public void construirAGMKruscal(Grafo original)
+	public void construirAGMKruskal(Grafo original)
 	{
 		this.agm= Kruskal.generarAGM(original);
 		avisarObserver();

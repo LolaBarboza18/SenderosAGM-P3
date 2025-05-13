@@ -61,6 +61,11 @@ public class Menu {
         JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10)); 
         panel.setOpaque(false);
 
+        //Boton de Inicio
+        JButton iniciar = new JButton("Comenzar");
+        iniciar.addActionListener(e -> iniciarPrograma());
+        panel.add(iniciar);
+        
         //Boton de Reglas
         JButton reglasButton = new JButton("Reglas");
         reglasButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, 
@@ -77,11 +82,7 @@ public class Menu {
         		+ "Nicole, Lola, Fede y Lucia."));
         panel.add(devsButton);
         
-        //Boton de Inicio
-        JButton iniciar = new JButton("Comenzar");
-        iniciar.addActionListener(e -> iniciarPrograma());
-        panel.add(iniciar);
-        
+       
         //Boton de carga de archivo txt
         JButton cargarArchButton = new JButton("Cargar grafo");
         cargarArchButton.addActionListener(e -> cargarGrafoDesdeArchivo());

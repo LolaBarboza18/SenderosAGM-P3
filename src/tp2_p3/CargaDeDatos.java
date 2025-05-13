@@ -108,12 +108,26 @@ public class CargaDeDatos extends JPanel implements Observer{
 	private void conectarEstaciones() {
 	    String est1 = (String) comboEst1.getSelectedItem();
 	    String est2 = (String) comboEst2.getSelectedItem();
-	    int impacto = Integer.parseInt(campoImpacto.getText());
 	    try {
-	    	grafo.conectarEstaciones(est1, est2, impacto);
+	    	if (campoImpacto.getText() == null){
+			throw new IllegalArgumentException("Debe ingresar un peso");
+		} else {
+			 int impacto = Integer.parseInt(campoImpacto.getText());
+			 grafo.conectarEstaciones(est1, est2, impacto);
+			
+		}
 	    }  catch (IllegalArgumentException ex) {
 	        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
 	    }
+	
+	    
+//	    int impacto = Integer.parseInt(campoImpacto.getText());
+//
+//	    try {
+//	    	grafo.conectarEstaciones(est1, est2, impacto);
+//	    }  catch (IllegalArgumentException ex) {
+//	        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+//	    }
 	}
 
 	 private void mostrarCaminoMinimo() {
@@ -125,8 +139,8 @@ public class CargaDeDatos extends JPanel implements Observer{
 	                return;
 	            }
 	            
-	            
-	            agm.construirAGMKruscal(grafo);
+	            agm.construirAGMPrim(grafo);
+	            //agm.construirAGMKruskal(grafo);
 	           
 	            
 	        } catch (IllegalArgumentException ex) {

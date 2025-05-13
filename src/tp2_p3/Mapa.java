@@ -22,7 +22,7 @@ public class Mapa extends JPanel implements Observer{
 	private Map<String, Coordinate> estaciones;
 	private Grafo grafo;
 	private CargaDeDatos panelCarga;
-	 private ArrayList<MapPolygonImpl> senderosDibujados;
+	private ArrayList<MapPolygonImpl> senderosDibujados;
 
 	public Mapa(Grafo g) {
 		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));

@@ -14,7 +14,6 @@ import java.util.HashSet;
 import java.util.Set;
 import org.openstreetmap.gui.jmapviewer.Coordinate;
 
-import tp2_p3.Observer;
 
 public class Grafo
 {
@@ -53,9 +52,7 @@ public class Grafo
 	   this.observers.add(obs);
     }
 
-	public void conectarEstaciones(String estacion1, String estacion2, int peso) 
-	{
-		int arista1, arista2;
+	public void conectarEstaciones(String estacion1, String estacion2, Integer peso) {
 		existeEstacion(estacion1);
 		existeEstacion(estacion2);
 		verificarEstacionesDistintas(estacion1, estacion2);
@@ -289,10 +286,11 @@ public class Grafo
 			throw new IllegalArgumentException("No se permiten loops: (" + i + ", " + j + ")");
 	}
 	
-	private void verificarPeso(int peso) {
+	private void verificarPeso(Integer peso) {
 		if (peso <= 0 || peso > 10) {
 			 throw new IllegalArgumentException("No se pueden ingresar pesos negativos , 0 o mayores a 10");
 		 }
+
 	}
 	
 }
