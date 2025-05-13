@@ -61,34 +61,6 @@ public class Prim {
     }
 
   
-//ejemplo 	
-//	public static void main(String[] args){
-//    	Grafo grafo = new Grafo(); 
-//    	grafo.agregarEstacionSinCoordenada("A");
-//    	grafo.agregarEstacionSinCoordenada("B");
-//    	grafo.agregarEstacionSinCoordenada("C");
-//    	grafo.agregarEstacionSinCoordenada("D");
-//    	grafo.agregarEstacionSinCoordenada("E");
-//
-//    	grafo.conectarEstaciones("A", "B", 4);
-//    	grafo.conectarEstaciones("A", "C", 8);
-//    	grafo.conectarEstaciones("A", "D", 8);
-//    	grafo.conectarEstaciones("A", "E", 8);
-//    	grafo.conectarEstaciones("B", "C", 1);
-//    	grafo.conectarEstaciones("B", "D", 5);
-//    	grafo.conectarEstaciones("C", "D", 8);
-//    	grafo.conectarEstaciones("C", "E", 10);
-//    	grafo.conectarEstaciones("D", "E", 2);
-//
-//    	Grafo mst = Prim.generarPrim(grafo);
-//    	System.out.println(mst);
-//
-//    	System.out.println(" AGM (Prim)");
-//    	mst.mostrarEstaciones();
-//    	mst.mostrarSenderos();
-//
-//    	System.out.println(grafo.tamano());
-//    	System.out.println(mst.tamano());
-//    }
+
   
 }
