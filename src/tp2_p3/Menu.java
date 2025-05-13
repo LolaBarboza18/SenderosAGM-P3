@@ -123,7 +123,7 @@ public class Menu {
 	    	return fondo;
 	    }
 	 
-	 ////////////////////////
+	
 	 private void cargarGrafoDesdeArchivo() {
 		 JFileChooser fileChooser = new JFileChooser();
 		 int resultado = fileChooser.showOpenDialog(frame);
