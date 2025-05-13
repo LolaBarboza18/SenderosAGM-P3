@@ -13,6 +13,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 
 	private Mapa mapa;
 	private Grafo grafo;
+	private AGM agm;
 
 	private JComboBox<String> comboEst1;
 	private JComboBox<String> comboEst2;
@@ -26,6 +27,8 @@ public class CargaDeDatos extends JPanel implements Observer{
 	public CargaDeDatos(Mapa mapa, Grafo grafo) {
 		this.mapa = mapa;
 		this.grafo = grafo;
+		this.agm = new AGM();
+		this.agm.agregarObserver(this);
 
 		setLayout(new GridLayout(7, 2, 10, 10));
 
@@ -122,22 +125,9 @@ public class CargaDeDatos extends JPanel implements Observer{
 	                return;
 	            }
 	            
-	            AGM agm = new AGM();
+	            
 	            agm.construirAGMKruscal(grafo);
-	            int impactoTotal = agm.impactoTotal();
-	            ArrayList<Arista> conexionesAGM = agm.conexiones();
-	            mapa.limpiarSenderos();
-	            
-	            for (Arista arista : conexionesAGM) {
-	            	ArrayList<String> estaciones = new ArrayList<>(arista.darEstaciones());
-	                if (estaciones.size() >= 2) {
-	                    mapa.dibujarSendero(estaciones.get(0), estaciones.get(1));
-	                }
-	            }
-	            
-	            JOptionPane.showMessageDialog(this, 
-	                "Camino mínimo generado con éxito.\nImpacto ambiental total: " + impactoTotal, 
-	                "Información", JOptionPane.INFORMATION_MESSAGE);
+	           
 	            
 	        } catch (IllegalArgumentException ex) {
 	            JOptionPane.showMessageDialog(this, 
@@ -145,27 +135,46 @@ public class CargaDeDatos extends JPanel implements Observer{
 	                "Error", JOptionPane.ERROR_MESSAGE);
 	        }
 	    }
-	    
-	 private void restaurarGrafo() {
-		 mapa.limpiarSenderos();
-		 actualizarSenderos(grafo);
-	 }
-
 
 	@Override
 	public void actualizar(Grafo grafo) {
 		actualizarCombos();
 		actualizarSenderos(grafo);
+		mostrarCaminoMinimo(agm);
+		
 	}
 
 	private void actualizarSenderos(Grafo grafo) {
 		ArrayList <String> ListadoEstaciones = grafo.listadoEstaciones();
 		for (int i = 0; i < ListadoEstaciones.size(); i++) {
-			for (int j = i + 1; j < ListadoEstaciones.size(); j++) {  // Optimizado para evitar duplicación
+			for (int j = i + 1; j < ListadoEstaciones.size(); j++) { 
 				if (grafo.existeSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j))){
 					mapa.dibujarSendero(ListadoEstaciones.get(i), ListadoEstaciones.get(j));
 				}
 			}
 		}
 	}
+	private void mostrarCaminoMinimo(AGM agm) {
+		if ( agm != null && agm.devolverAGM().tamano() != 0) {	
+		int impactoTotal = agm.impactoTotal();
+		ArrayList<Arista> conexionesAGM = agm.conexiones();
+		mapa.limpiarSenderos();
+		
+		for (Arista arista : conexionesAGM) {
+			ArrayList<String> estaciones = new ArrayList<>(arista.darEstaciones());
+		    if (estaciones.size() >= 2) {
+		        mapa.dibujarSendero(estaciones.get(0), estaciones.get(1));
+		    }
+		}
+		
+		JOptionPane.showMessageDialog(this, 
+		    "Camino mínimo generado con éxito.\nImpacto ambiental total: " + impactoTotal, 
+		    "Información", JOptionPane.INFORMATION_MESSAGE);
+	}
+	}
+	    
+	 private void restaurarGrafo() {
+		 mapa.limpiarSenderos();
+		 actualizarSenderos(grafo);
+	 }
 }
