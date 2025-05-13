@@ -134,7 +134,7 @@ public class CargaDeDatos extends JPanel implements Observer{
 			} else {
 				agm.construirAGMPrim(grafo);
 			}
-			mostrarCaminoMinimo(agm);
+			
 
 		} catch (IllegalArgumentException ex) {
 			JOptionPane.showMessageDialog(this, 
@@ -146,7 +146,8 @@ public class CargaDeDatos extends JPanel implements Observer{
 	@Override
 	public void actualizar(Grafo grafo) {
 		actualizarCombos();
-		actualizarSenderos(grafo);		
+		actualizarSenderos(grafo);
+		mostrarCaminoMinimo(agm);
 	}
 
 	private void actualizarSenderos(Grafo grafo) {
