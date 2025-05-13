@@ -6,80 +6,78 @@ import org.junit.Test;
 
 public class KruskalTest {
 
-    private Grafo crearGrafoSimpleConTresEstaciones() {
-        Grafo g = new Grafo();
-        g.agregarEstacionSinCoordenada("A");
-        g.agregarEstacionSinCoordenada("B");
-        g.agregarEstacionSinCoordenada("C");
-        g.conectarEstaciones("A", "B", 5);
-        g.conectarEstaciones("A", "C", 3);
-        g.conectarEstaciones("B", "C", 4);
-        return g;
-    }
+	private Grafo crearGrafoSimpleConTresEstaciones() {
+		Grafo g = new Grafo();
+		g.agregarEstacionSinCoordenada("A");
+		g.agregarEstacionSinCoordenada("B");
+		g.agregarEstacionSinCoordenada("C");
+		g.conectarEstaciones("A", "B", 5);
+		g.conectarEstaciones("A", "C", 3);
+		g.conectarEstaciones("B", "C", 4);
+		return g;
+	}
+
+	@Test
+	public void kruskalCon3Test() {
+		Grafo g   = crearGrafoSimpleConTresEstaciones();
 
 
-    @Test
-    public void kruskalCon3Test() {
-        Grafo g   = crearGrafoSimpleConTresEstaciones();
+		Grafo resultado = Kruskal.generarAGM(g);
 
+		assertEquals("Cantidad de vértices debe mantenerse",
+				3, resultado.tamano());
 
-        Grafo resultado = Kruskal.generarAGM(g);
+		assertTrue(resultado.existeSendero("A", "C")); 
+		assertTrue(resultado.existeSendero("B", "C")); 
+		assertFalse(resultado.existeSendero("A", "B")); 
+	}
 
-        assertEquals("Cantidad de vértices debe mantenerse",
-                     3, resultado.tamano());
+	@Test
+	public void noAgregaRamaTest() {
 
-        assertTrue(resultado.existeSendero("A", "C")); 
-        assertTrue(resultado.existeSendero("B", "C")); 
-        assertFalse(resultado.existeSendero("A", "B")); 
-    }
+		Grafo g   = new Grafo();
+		g.agregarEstacionSinCoordenada("A");
+		g.agregarEstacionSinCoordenada("B");
+		g.agregarEstacionSinCoordenada("C");
+		g.conectarEstaciones("A", "B", 1);
+		g.conectarEstaciones("B", "C", 2);
 
-    @Test
-    public void noAgregaRamaTest() {
+		Grafo resultado = Kruskal.generarAGM(g);
 
-        Grafo g   = new Grafo();
-        g.agregarEstacionSinCoordenada("A");
-        g.agregarEstacionSinCoordenada("B");
-        g.agregarEstacionSinCoordenada("C");
-        g.conectarEstaciones("A", "B", 1);
-        g.conectarEstaciones("B", "C", 2);
+		assertTrue(resultado.existeSendero("A", "B"));
+		assertTrue(resultado.existeSendero("B", "C"));
+		assertFalse(resultado.existeSendero("A", "C")); //No esta A–C
+	}
 
-        Grafo resultado = Kruskal.generarAGM(g);
+	@Test
+	public void aristasDeIgualPesoTest() {
 
-        assertTrue(resultado.existeSendero("A", "B"));
-        assertTrue(resultado.existeSendero("B", "C"));
-        assertFalse(resultado.existeSendero("A", "C")); //No esta A–C
-    }
+		Grafo g   = new Grafo();
+		g.agregarEstacionSinCoordenada("X");
+		g.agregarEstacionSinCoordenada("Y");
+		g.agregarEstacionSinCoordenada("Z");
+		g.conectarEstaciones("X", "Y", 5);
+		g.conectarEstaciones("Y", "Z", 5);
+		g.conectarEstaciones("X", "Z", 5);
 
-    @Test
-    public void aristasDeIgualPesoTest() {
+		Grafo resultado = Kruskal.generarAGM(g);
 
-        Grafo g   = new Grafo();
-        g.agregarEstacionSinCoordenada("X");
-        g.agregarEstacionSinCoordenada("Y");
-        g.agregarEstacionSinCoordenada("Z");
-        g.conectarEstaciones("X", "Y", 5);
-        g.conectarEstaciones("Y", "Z", 5);
-        g.conectarEstaciones("X", "Z", 5);
+		List<Arista> aristas = resultado.listadoAristas();
+		assertEquals(2, aristas.size());
+	}
 
-        Grafo resultado = Kruskal.generarAGM(g);
+	@Test(expected = IllegalArgumentException.class)
+	public void grafoDesconectadoTest() {
 
-        List<Arista> aristas = resultado.listadoAristas();
-        assertEquals(2, aristas.size());
-    }
+		Grafo g   = new Grafo();
+		g.agregarEstacionSinCoordenada("A");
+		g.agregarEstacionSinCoordenada("B");
+		g.agregarEstacionSinCoordenada("C");
+		g.agregarEstacionSinCoordenada("D");
+		g.conectarEstaciones("A", "B", 1);
+		g.conectarEstaciones("C", "D", 2);
 
-    @Test(expected = IllegalArgumentException.class)
-    public void grafoDesconectadoTest() {
-
-        Grafo g   = new Grafo();
-        g.agregarEstacionSinCoordenada("A");
-        g.agregarEstacionSinCoordenada("B");
-        g.agregarEstacionSinCoordenada("C");
-        g.agregarEstacionSinCoordenada("D");
-        g.conectarEstaciones("A", "B", 1);
-        g.conectarEstaciones("C", "D", 2);
-
-        Kruskal.generarAGM(g);
-    }
-    
+		Kruskal.generarAGM(g);
+	}
 }
 

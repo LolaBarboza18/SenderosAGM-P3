@@ -43,7 +43,7 @@ public class Menu {
 	 */
 	public Menu() {
 		menuImagen = new ImageIcon(getClass().getResource("/Senderos A.gif")).getImage();
-		
+
 		initialize();
 	}
 
@@ -55,91 +55,85 @@ public class Menu {
 		frame.setBounds(100, 100, 800, 600);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setTitle("Senderos AGM");
-		
+
 		JPanel fondo = agregarFondo(menuImagen);
+
+		JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10)); 
+		panel.setOpaque(false);
+
+		JButton iniciar = new JButton("Comenzar");
+		iniciar.addActionListener(e -> iniciarPrograma());
+		panel.add(iniciar);
+
+		JButton reglasButton = new JButton("Reglas");
+		reglasButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, 
+				"¿Cómo funciona?\n"
+						+ "- Debes hacer clic donde quieras ubicar las estaciones.\n"
+						+ "- Una vez que tengas todas las estaciones, agregá sus conexiones.\n"
+						+ "- Es importante que ingreses el peso de cada sendero (entre 1 y 10)."));
+		panel.add(reglasButton);
+
+		JButton devsButton = new JButton("Devs");
+		devsButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, 
+				"Este juego fue creado por: \n"
+						+ "Nicole, Lola, Fede y Lucia."));
+		panel.add(devsButton);
 		
-        JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10)); 
-        panel.setOpaque(false);
+		JButton cargarArchButton = new JButton("Cargar grafo");
+		cargarArchButton.addActionListener(e -> cargarGrafoDesdeArchivo());
+		panel.add(cargarArchButton);
 
-        //Boton de Inicio
-        JButton iniciar = new JButton("Comenzar");
-        iniciar.addActionListener(e -> iniciarPrograma());
-        panel.add(iniciar);
-        
-        //Boton de Reglas
-        JButton reglasButton = new JButton("Reglas");
-        reglasButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, 
-        		"¿Cómo funciona?\n"
-        		+ "- Debes hacer clic donde quieras ubicar las estaciones.\n"
-        		+ "- Una vez que tengas todas las estaciones, agregá sus conexiones.\n"
-        		+ "- Es importante que ingreses el peso de cada sendero (entre 1 y 10)."));
-        panel.add(reglasButton);
-
-        //Boton del equipo
-        JButton devsButton = new JButton("Devs");
-        devsButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, 
-        		"Este juego fue creado por: \n"
-        		+ "Nicole, Lola, Fede y Lucia."));
-        panel.add(devsButton);
-        
-       
-        //Boton de carga de archivo txt
-        JButton cargarArchButton = new JButton("Cargar grafo");
-        cargarArchButton.addActionListener(e -> cargarGrafoDesdeArchivo());
-        panel.add(cargarArchButton);
-        
-        fondo.add(panel);
-        frame.getContentPane().add(fondo); 
-        frame.setVisible(true); 
+		fondo.add(panel);
+		frame.getContentPane().add(fondo); 
+		frame.setVisible(true); 
 	}
-	
-	
+
+
 	private void iniciarPrograma() {		
 		Vista vistaMapa = new Vista();
 		Component contenidoVista = vistaMapa.getFrame();
-		
+
 		actualizarPantalla(contenidoVista);
-    }
-	
-	 private void actualizarPantalla(Component contenidoVista) {
-	        frame.getContentPane().removeAll();
-	        frame.getContentPane().add(contenidoVista, BorderLayout.CENTER);
-	        frame.revalidate();
-	        frame.repaint();
-	    }
-	 
-	 private JPanel agregarFondo (Image im){
-	    	JPanel fondo = new JPanel() {
-	                private Image imagen = im;
+	}
 
-	                @Override
-	                protected void paintComponent(Graphics g) {
-	                    super.paintComponent(g);
-	                    if (imagen != null) {
-	                        g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-	                    }
-	                }
-	            };
-	            fondo.setLayout(new GridBagLayout());
-	    	return fondo;
-	    }
-	 
-	
-	 private void cargarGrafoDesdeArchivo() {
-		 JFileChooser fileChooser = new JFileChooser();
-		 int resultado = fileChooser.showOpenDialog(frame);
+	private void actualizarPantalla(Component contenidoVista) {
+		frame.getContentPane().removeAll();
+		frame.getContentPane().add(contenidoVista, BorderLayout.CENTER);
+		frame.revalidate();
+		frame.repaint();
+	}
 
-		 if (resultado == JFileChooser.APPROVE_OPTION) {
-			 File archivoSeleccionado = fileChooser.getSelectedFile();
-			 Grafo grafo = new Grafo(); 
-			 grafo.cargarDesdeArchivo(archivoSeleccionado.getAbsolutePath());
+	private JPanel agregarFondo (Image im){
+		JPanel fondo = new JPanel() {
+			private Image imagen = im;
 
-			 Vista vista = new Vista(grafo); 
-			 Component contenidoVista = vista.getFrame();
+			@Override
+			protected void paintComponent(Graphics g) {
+				super.paintComponent(g);
+				if (imagen != null) {
+					g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+				}
+			}
+		};
+		fondo.setLayout(new GridBagLayout());
+		return fondo;
+	}
+
+	private void cargarGrafoDesdeArchivo() {
+		JFileChooser fileChooser = new JFileChooser();
+		int resultado = fileChooser.showOpenDialog(frame);
+
+		if (resultado == JFileChooser.APPROVE_OPTION) {
+			File archivoSeleccionado = fileChooser.getSelectedFile();
+			Grafo grafo = new Grafo(); 
+			grafo.cargarDesdeArchivo(archivoSeleccionado.getAbsolutePath());
+
+			Vista vista = new Vista(grafo); 
+			Component contenidoVista = vista.getFrame();
 
 
-			 actualizarPantalla(contenidoVista);
-			 vista.refrescarMarcadores();
-		 }
-	 }
+			actualizarPantalla(contenidoVista);
+			vista.refrescarMarcadores();
+		}
+	}
 }

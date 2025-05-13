@@ -5,14 +5,13 @@ import java.util.HashSet;
 public class Arista implements Comparable <Arista>{
 	private HashSet<String> estaciones;
 	private Integer peso;
-	
+
 	public Arista (String e1, String e2)
 	{
 		estaciones = new HashSet<>();
 		estaciones.add(e1);
 		estaciones.add(e2);
 	}
-
 
 	public HashSet<String> darEstaciones ()
 	{
@@ -21,48 +20,43 @@ public class Arista implements Comparable <Arista>{
 			estacionesPropias.add(est);
 		}
 		return estacionesPropias;
-		
 	}
 
 	public boolean contieneEstaciones(String est1, String est2) {
-	    return estaciones.contains(est1) && estaciones.contains(est2);
+		return estaciones.contains(est1) && estaciones.contains(est2);
 	}
-	
+
 	@Override
 	public int hashCode() {
-	    return estaciones.hashCode();
+		return estaciones.hashCode();
 	}
 
 	@Override
 	public boolean equals(Object obj) {
-	    if (this == obj) return true; 
-	    if (obj == null || getClass() != obj.getClass()) return false; 
-	    Arista otra = (Arista) obj;
-	    return this.estaciones.equals(otra.estaciones); 
+		if (this == obj) return true; 
+		if (obj == null || getClass() != obj.getClass()) return false; 
+		Arista otra = (Arista) obj;
+		return this.estaciones.equals(otra.estaciones); 
 	}
-	
+
 	@Override
 	public int compareTo(Arista otra) {
-        if (this.peso < otra.darPeso()) {
-            return -1; 
-        } else if (this.peso > otra.darPeso()) {
-            return 1; 
-        } else {
-            return 0;
-        }
+		if (this.peso < otra.darPeso()) {
+			return -1; 
+		} else if (this.peso > otra.darPeso()) {
+			return 1; 
+		} else {
+			return 0;
+		}
 	}
 
 
 	public int darPeso() {
 		return this.peso;		
 	}
-	
+
 	public void agregarPeso(int p)
 	{
 		this.peso= p;
 	}
-
-
-	
-
 }

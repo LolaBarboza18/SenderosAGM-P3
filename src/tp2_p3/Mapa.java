@@ -30,7 +30,7 @@ public class Mapa extends JPanel implements Observer{
 		estaciones = new HashMap<>();
 		grafo = g;
 		senderosDibujados = new ArrayList<>(); 
-		mapa.setZoom(5); // zoom inicial
+		mapa.setZoom(5); 
 		mapa.setDisplayPosition(new Coordinate(-40.0, -65.0), 5); // argentina!!!
 		add(mapa, BorderLayout.CENTER);
 
@@ -55,7 +55,6 @@ public class Mapa extends JPanel implements Observer{
 		}
 	}
 
-
 	public Map<String, Coordinate> getEstaciones() {
 		return estaciones;
 	}
@@ -69,11 +68,11 @@ public class Mapa extends JPanel implements Observer{
 		Coordinate c2 = estaciones.get(est2);
 		if (c1 != null && c2 != null) {
 			MapPolygonImpl sendero = new MapPolygonImpl(c1, c2, c1);
-			
+
 			try {
 				int impacto = grafo.getImpacto(est1, est2);
 				Color color;
-				
+
 				if (impacto >= 1 && impacto <= 4) {
 					color = Color.GREEN; 
 				} else if (impacto >= 5 && impacto <= 7) {
@@ -81,12 +80,12 @@ public class Mapa extends JPanel implements Observer{
 				} else {
 					color = Color.RED; 
 				}
-				
+
 				sendero.setColor(color);
 			} catch (IllegalArgumentException ex) {
 				sendero.setColor(Color.BLACK);
 			}
-			
+
 			mapa.addMapPolygon(sendero);
 			senderosDibujados.add(sendero); 
 			mapa.repaint();
@@ -113,21 +112,20 @@ public class Mapa extends JPanel implements Observer{
 			estaciones.put(ListadoEstaciones.get(i), ListadoCoordenadas.get(i));
 			mapa.addMapMarker(new MapMarkerDot(ListadoEstaciones.get(i), ListadoCoordenadas.get(i)));
 		}
-		
+
 	}
-	
 
 	public void limpiarSenderos() {
-        for (MapPolygonImpl sendero : senderosDibujados) {
-            mapa.removeMapPolygon(sendero);
-        }
-        senderosDibujados.clear();
-        mapa.repaint();
-    }
-	
-	public void removerMarcas() {
-	    mapa.removeAllMapMarkers();
-	    limpiarSenderos();
+		for (MapPolygonImpl sendero : senderosDibujados) {
+			mapa.removeMapPolygon(sendero);
+		}
+		senderosDibujados.clear();
+		mapa.repaint();
 	}
-	
+
+	public void removerMarcas() {
+		mapa.removeAllMapMarkers();
+		limpiarSenderos();
+	}
+
 }

@@ -19,7 +19,7 @@ public class ConsultarVecinosTest
 		g.agregarEstacionSinCoordenada("e3");
 		g.agregarEstacionSinCoordenada("e4");
 		g.agregarEstacionSinCoordenada("e5");
-		
+
 	}
 	@Test(expected = IllegalArgumentException.class)
 	public void estaciionInexistenteTest()
@@ -30,10 +30,9 @@ public class ConsultarVecinosTest
 	@Test
 	public void todosAisladosTest()
 	{
-		
 		assertEquals(0, g.vecinos("e2").size());
 	}
-	
+
 	@Test
 	public void verticeUniversalTest()
 	{
@@ -50,14 +49,14 @@ public class ConsultarVecinosTest
 		esperado.add(4);
 		assertEquals(esperado, g.vecinos("e1"));
 	}
-	
+
 	@Test
 	public void verticeNormalTest()
 	{
 		g.conectarEstaciones("e1", "e3", 10);
 		g.conectarEstaciones("e2", "e3", 10);
 		g.conectarEstaciones("e2", "e4", 10);
-		
+
 		Set<Integer> esperado = new HashSet<Integer>();
 		esperado.add(0);
 		esperado.add(1);

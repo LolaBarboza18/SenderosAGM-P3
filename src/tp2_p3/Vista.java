@@ -1,6 +1,5 @@
 package tp2_p3;
 
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -11,15 +10,13 @@ public class Vista {
 	private CargaDeDatos cargaDeDatos;
 	private Grafo grafo;
 
-
-
 	/**
 	 * Create the application.
 	 */
 	public Vista() {
 		grafo = new Grafo(); 
 		mapa = new Mapa( grafo);
-		
+
 		cargaDeDatos = new CargaDeDatos(mapa, grafo);
 		mapa.setGrafo(grafo);
 		mapa.setPanelCarga(cargaDeDatos);
@@ -42,7 +39,7 @@ public class Vista {
 
 		initialize();
 	}
-	
+
 	/**
 	 * Initialize the contents of the frame.
 	 */
@@ -55,19 +52,16 @@ public class Vista {
 		JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, mapa, cargaDeDatos);
 		splitPane.setDividerLocation(500);
 		frame.getContentPane().add(splitPane, BorderLayout.CENTER);
-		
-	
 	}
 
 	public Component getFrame() {
 		return this.frame.getContentPane().getComponent(0);
 	}
-	
-	public void refrescarMarcadores() {
 
-	    mapa.removerMarcas();
-	    mapa.actualizar(grafo);	   
-	    cargaDeDatos.actualizar(grafo);
+	public void refrescarMarcadores() {
+		mapa.removerMarcas();
+		mapa.actualizar(grafo);	   
+		cargaDeDatos.actualizar(grafo);
 	}
 }
 
